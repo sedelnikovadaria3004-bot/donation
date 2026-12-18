@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https://file.donation.ru:4443 https://www.donation.ru; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Ваше доброе событие — учебный прототип</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23df1648'/%3E%3Cpath d='M16 25Q1 14 8 8Q12 5 16 10Q20 5 24 8Q31 14 16 25' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&amp;display=swap">
+<style>
+:root{--accent:#e7000b;--red:#e5000b;--primary:#211c1a;--secondary:#5e5754;--muted:#847d79;--bg:#f9f6f4;--soft:#f1edeb;--border:#dad5d2;--shadow:0 12px 24px -8px #2c20171a,0 2px 6px #211b1606;--surface:#fffefd;--gap:clamp(20px,2vw,28px);font:16px/1.45 Onest,Arial,sans-serif;color:var(--primary);background:var(--bg);-webkit-font-smoothing:antialiased;font-synthesis:none}
+*{box-sizing:border-box}html{scroll-padding-top:95px}body,h1,h2,h3,p,ul,figure{margin:0}body:has(dialog[open]){overflow:hidden}body{min-width:320px}button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;transition:background .16s,box-shadow .16s,transform .12s}button:active{transform:translateY(1px)}input,textarea{min-width:0}svg.i{width:var(--sz,18px);height:var(--sz,18px);flex:none;vertical-align:-.2em;stroke-width:1.8}em{font-style:normal;color:var(--red)}button:focus-visible,a:focus-visible{outline:2px solid #aa0009;outline-offset:3px}input:focus,textarea:focus,[contenteditable]:focus,select:focus,.picker[aria-expanded=true]{outline:1.5px solid var(--primary);outline-offset:-1.5px;border-color:var(--primary)}[hidden]{display:none!important}.wrap{max-width:1264px;width:calc(100% - 96px);margin:auto}#bar{position:sticky;z-index:15;top:0;background:#f9f6f4fa;border-bottom:1px solid #e8e4e1;box-shadow:0 8px 22px -6px #29211b18;backdrop-filter:blur(16px)}#bar>.wrap{height:71px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{gap:12px;display:flex;align-items:center;flex:none}.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;box-shadow:0 2px 6px #38130e2c,inset 0 1px 3px #ffffff38;background:linear-gradient(140deg,#fa6056,#df164a 56%,#ac2257)}.mark svg{width:22px;filter:drop-shadow(0 1px 2px #72002f9a)}.logotype{width:154px;height:24px}.bar-title{font-size:15px;line-height:1.3;font-weight:500;display:flex;align-items:center;gap:10px;text-align:center;min-width:0}.bar-title b{display:block;max-width:350px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-title span{text-align:left}.bar-title small{display:block;font-size:13px;font-weight:400}.bar-title .mini-logo{width:42px;height:42px}.topnav{display:flex;align-items:center;gap:16px}.testflag{font-size:12px;line-height:1.2;font-weight:500;letter-spacing:0;color:var(--secondary);border-radius:8px;padding:7px 10px;background:var(--soft)}.testflag:hover,.ghost:hover{background:#e8e2de}
+.btn{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15;background:var(--soft);border-radius:12px;min-height:52px;padding:12px 24px}.btn:hover{background:#e8e3df}.btn.red,.red{background:var(--accent);color:#fff}.btn.red:hover,.red:hover{background:#c9000a}.btn.red:active{background:#b8000a}.btn.sm{font-size:15px;min-height:44px;padding:11px 16px}.topnav .btn{min-width:97px}.block{display:flex;width:100%}.under,.info-link{text-decoration:underline;text-decoration-color:#211b1a21;text-underline-offset:4px;text-decoration-thickness:1px;line-height:1.4;font-weight:500;gap:6px;text-align:left}.under:hover,.info-link:hover{color:var(--red);text-decoration-color:currentColor}b,strong{font-weight:600}
+h1,h2,h3{font-weight:600;text-wrap:pretty}h1{font-size:clamp(32px,1.67vw + 20px,44px);line-height:1.08;letter-spacing:-.03em}h2{font-size:clamp(24px,1.25vw + 12px,30px);letter-spacing:-.02em;line-height:1.15;display:flex;gap:12px;align-items:center}h2 .i{color:var(--secondary)}h3{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+#root{min-height:calc(100vh - 230px);padding:40px 0 96px}
+.landing{display:flex;justify-content:space-between;gap:8%;align-items:stretch}.intro{width:48%}.intro h1{font-size:clamp(52px,4vw + 17.9px,76px);letter-spacing:-.03em;line-height:1.04;text-wrap:wrap}.intro p,.occasions>p{font-size:20px;line-height:1.45;margin-top:8px}.box{padding:var(--gap);background:var(--surface);border-radius:20px;box-shadow:var(--shadow);min-width:0}.quick{margin-top:32px;display:grid;gap:12px;position:relative}.quick .field{gap:4px}.quick .field>span{font-size:15px;color:var(--secondary);font-weight:450;line-height:20px}.how{width:40.2%;border-radius:32px;background:var(--soft);padding:40px 32px 40px clamp(36px,4.7vw,72px);display:flex;flex-direction:column;justify-content:center;gap:40px}.how h2,.how h3{font-size:24px;line-height:1.22}.how section{display:flex;align-items:flex-start;gap:24px}.how p{font-size:18px;margin-top:4px;line-height:1.45}.ring{--diam:92px;width:var(--diam);height:var(--diam);border-radius:50%;background:conic-gradient(var(--accent) var(--pct),#ffc4ac 0);flex:none;display:grid;place-items:center}.ring:before{content:attr(data-index);background:var(--bg);height:74%;width:74%;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:600}.how .ring{--diam:64px}.how .ring:before{background:var(--soft)}
+.occasions{margin-top:136px}.occasions>h2{font-size:clamp(32px,3.1vw,44px);line-height:1.1;letter-spacing:-.03em}.occasions>p{max-width:850px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.chips button{font-size:15px;padding:12px 16px;min-height:44px;border-radius:12px;background:var(--soft);font-weight:500}.chips button.active{background:var(--accent);color:white}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tile{font-size:17px;font-weight:550;min-height:90px;justify-content:flex-start;gap:16px;padding:12px 18px;background:var(--surface);border:1px solid #ebe7e4;border-radius:16px;text-align:left}.tile:hover{background:var(--soft)}.tile .round-pic{width:64px;height:64px}
+.progress{display:flex;align-items:center;gap:28px;margin-bottom:44px;min-height:92px}.progress .ring{margin-top:0}.steps{display:flex;gap:4px;align-items:center;margin-top:6px;margin-left:-11px}.step{display:flex;gap:8px;align-items:center;border-radius:12px;padding:9px 11px;font-size:15px;font-weight:500;line-height:20px;color:var(--secondary);white-space:nowrap}.step.past{color:var(--primary)}.step.here{background:var(--accent);color:white}.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:start}.left{min-width:0}.left .box+.box{margin-top:16px}.desc{margin:8px 0 0;font-size:17px;line-height:1.45}.desc+.desc{margin-top:4px}.part{margin-top:24px}.row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}.flexwrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.muted{color:var(--secondary)}.smtext{font-size:14px;line-height:1.45}.break{overflow-wrap:anywhere}.sub{color:var(--secondary);font-size:14px;line-height:1.45}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.actions .btn{min-width:118px}
+.fields{display:grid;gap:16px;grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.field{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}.field>span,.label{font-size:15px;display:flex;align-items:center;gap:8px;font-weight:500;line-height:19px}.field>span .i{color:var(--secondary)}.field em,.label em{font-size:14px}input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,.picker,.content{background:#fffefd;border:1px solid #8e8782;border-radius:12px;width:100%;padding:11px 12px;font-size:16px;line-height:24px;min-height:48px;display:flex;gap:8px;align-items:center;text-align:left;justify-content:flex-start;min-width:0}input::placeholder,textarea::placeholder{color:#79726d;opacity:1}.picker{padding:7px 12px}.picker>span:not(.round-pic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.picker>.i:last-child{margin-left:auto;color:#9b9490}.picker:hover,select:hover{border-color:var(--primary)}.picker .round-pic{margin-right:4px}.round-pic,.mini-logo{display:flex;overflow:hidden;border-radius:50%;width:32px;height:32px;align-items:center;justify-content:center;background:#f8ddd2;flex-shrink:0;position:relative}.round-pic img,.mini-logo img,.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.mini-logo{width:48px;height:48px;border-radius:12px;background:white;color:#6b5350}.mini-logo img{object-fit:contain;background:white;padding:2px}.picker .mini-logo{height:32px;width:32px}
+.menu{position:absolute;top:calc(100% + 6px);z-index:11;left:0;width:100%;padding:6px;background:#fff;border:1px solid #e9e4e1;box-shadow:0 10px 24px #26180b19,0 1px 4px #1f120816;border-radius:14px;overflow:auto;max-height:min(350px,48vh);overscroll-behavior:contain}.menu.above{top:auto;bottom:calc(100% + 4px)}.menu .option{width:100%;justify-content:flex-start;min-height:42px;text-align:left;padding:7px 10px;border-radius:8px}.option[aria-selected=true]{font-weight:600;background:#f5f2f0}.option .tick{margin-left:auto}.option:hover{background:var(--soft)}.group-name{font-weight:600;font-size:14px;padding:12px 10px 8px;color:var(--secondary)}.role{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:72px;margin-top:24px;background:var(--soft);border-radius:14px}.role .field{width:160px;flex-shrink:0}.role p{font-size:17px;line-height:1.45}.role .menu{width:210px}
+
+
+.catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-template-rows:repeat(4,auto);grid-auto-flow:column;margin-top:12px}.catgrid button,.item{background:var(--bg);border-radius:12px;min-height:52px;padding:12px;font-size:15px;line-height:1.28;font-weight:500;gap:12px;justify-content:flex-start;text-align:left;width:100%}.catgrid button{font-size:16px}.catgrid button:hover,.item:hover{background:#eee9e6}.catgrid .i,.item>.i{color:var(--secondary)}.catgrid button.chosen,.item.chosen{color:#fff;background:var(--accent)}.chosen .i,.chosen .sub{color:inherit}.tick{display:flex;margin-left:auto}.summary{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;font-size:15px;background:var(--soft);padding:16px;border-radius:12px;flex-wrap:wrap;margin-top:24px;min-height:60px}.pick-links{gap:12px 18px;display:flex;align-items:center;flex-wrap:wrap}.pick-links button{font-size:15px;white-space:nowrap}.pick-links .i,.under svg{color:var(--secondary)}.under:hover .i{color:var(--red)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pick-head .under{font-size:14px;color:var(--secondary)}.recipient h2{font-size:24px}.recipient .summary{margin-top:14px}.recipient .info-link{font-size:15px}.recipient .summary .under{font-weight:550}.recipient .summary b{font-size:16px}.recipient .lead{gap:8px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;line-height:1.25;max-width:100%;text-align:left}.recipient .lead .mini-logo{width:34px;height:34px;border-radius:8px}.lead:hover{color:var(--red)}.howfunds{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:var(--secondary);font-size:14px;line-height:1.4}.howfunds>.i{margin-top:2px}.howfunds button{line-height:1.2}.quick .link-pick{justify-content:flex-start;gap:6px;max-width:fit-content;font-size:14px}.hint-btn{position:absolute;right:2px;top:-1px;z-index:1;font-size:13px;font-weight:450;color:#6b625d}.tiny{color:var(--secondary);font-size:13px}.notice{font-size:14px;padding:12px 14px;border-radius:12px;background:var(--soft);display:flex;align-items:flex-start;gap:9px}.notice .i{margin-top:2px}.notice.err,.error{color:#be000b}.error{font-size:14px;margin-top:4px}input[aria-invalid=true],textarea[aria-invalid=true]{outline:1.5px solid var(--red);outline-offset:-1.5px}.demo{margin-top:14px;font-size:14px}
+aside{min-width:0;position:sticky;top:96px}aside>h3{margin-bottom:12px}.preview{border-radius:20px;box-shadow:var(--shadow);overflow:hidden;background:var(--surface)}.cover{aspect-ratio:3/2;position:relative;overflow:hidden;background:#d9ecf0}.cover img{display:block;position:absolute;object-fit:cover}.cover>.art{position:absolute;inset:0;width:100%;height:100%}.tag{position:absolute;left:12px;bottom:12px;padding:4px 8px;line-height:18px;border-radius:6px;background:#fffefef2;font-size:14px;font-weight:500}.pbody{padding:24px 24px 32px}.pbody .by{display:flex;gap:8px;align-items:center;color:var(--secondary);font-size:15px;font-weight:500}.by .round-pic{width:36px;height:36px}.by img{background:#e8e4de}.pbody h3{margin:12px 0;min-height:50px;font-size:20px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}.pbody p,.pbody .place{margin-top:8px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.pbody .place{font-size:13px;color:var(--secondary)}.pbody .place .i{margin-right:4px}.pbody .narrow{margin-top:5px;font-size:14px;color:var(--secondary)}.side-note{margin-top:16px;padding:16px;background:var(--soft);border-radius:12px;font-size:15px}.side-note h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}.side-note h3 svg{color:var(--secondary)}.pbody .story{white-space:pre-wrap;max-height:210px;overflow:auto}.pbody .money{padding-top:16px}.meter{height:6px;background:#ece9e7;border-radius:6px;margin-top:10px}
+dialog{border:none;background:#fffefd;border-radius:20px;margin:auto;padding:0;width:min(calc(100vw - 32px),512px);max-width:100%;max-height:min(90vh,880px);max-height:min(90svh,880px);overflow:visible;color:inherit;box-shadow:0 20px 55px -14px #23191336}dialog[open]{display:flex;flex-direction:column;animation:open .14s ease-out}dialog::backdrop{background:#110d0980}dialog h2{font-size:20px;line-height:1.25;gap:8px}dialog .head{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}dialog .body{padding:0 24px 4px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}dialog .controls{display:flex;align-items:center;gap:8px;padding:20px 24px 24px;justify-content:flex-end;flex-wrap:wrap;flex-shrink:0}.controls .ghost{margin-right:auto}.close{width:32px;height:32px;border-radius:10px;color:#908987;flex:none}.close:hover{background:var(--soft);color:var(--primary)}.search{position:relative;margin:0 24px 12px}.search input[type=search]{padding-right:44px;background:white}.search input::-webkit-search-cancel-button{display:none}.search button{position:absolute;width:40px;height:40px;top:4px;right:4px;background:var(--soft);border-radius:8px}.results{display:grid;gap:8px;align-content:start;max-height:min(41vh,384px);max-height:min(41svh,384px);overflow:auto;scrollbar-width:thin;padding-right:2px;overscroll-behavior:contain}.results .item{padding:8px 12px;gap:10px;min-height:64px}.item .sub{font-size:13px;line-height:1.36;display:block;margin-top:3px;font-weight:400}.item strong{display:block;font-weight:550}.item.chosen .sub{color:#fff}.rowitem{display:flex;gap:5px;align-items:stretch}.rowitem .item{min-width:0;flex:1}.details{color:var(--secondary);background:var(--bg);width:38px;flex:none;border-radius:10px}.details:hover{color:var(--red);background:var(--soft)}.stack{display:grid;gap:8px}.item.subitem{margin-left:24px;min-height:44px;width:calc(100% - 24px);font-size:15px}.empty{padding:28px 8px;min-height:134px;display:grid;place-items:center;gap:10px;text-align:center}.fprofile{display:flex;align-items:center;gap:16px}.fprofile .mini-logo{width:68px;height:68px;border:1px solid var(--soft)}dialog p{font-size:16px;line-height:1.5}dialog p+p,.fprofile+p{margin-top:14px}dialog .notice{margin:12px 0}.detail-list{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.detail-list span{font-size:14px;padding:5px 10px;background:var(--soft);border-radius:8px}.secondary-option{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}.secondary-option .under{flex-shrink:0}.transcript{background:var(--soft);padding:16px;font-size:15px;border-radius:12px;display:grid;gap:8px}.transcript span{display:block;color:var(--secondary);font-size:13px}.poll .item{min-height:56px}.quiz{grid-template-columns:1fr 1fr}.inactive{opacity:.55}
+@keyframes open{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:15px;line-height:1.35}.check input{margin:0;flex:none;width:18px;height:18px;accent-color:var(--accent)}.tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:var(--soft);border:1px solid #d5cfcc;border-bottom:none;border-radius:12px 12px 0 0}.tools button{border-radius:6px;padding:8px}.tools button:hover{background:#fff}.content{display:block;min-height:170px;border-radius:0 0 12px 12px;overflow-wrap:anywhere;white-space:pre-wrap;max-height:340px;overflow-y:auto}.content:empty::before{content:attr(data-placeholder);color:#867f7c}.content ol,.content ul{margin:0}.content blockquote{margin:0;border-left:3px solid #aaa;padding:4px 12px}.file{margin-top:8px;display:flex;align-items:center;gap:12px}.file .cover{width:104px;flex:none;border-radius:10px}.file .round-pic{width:68px;height:68px}.file .btn{font-size:14px;padding:10px 12px}.file img{object-fit:cover}.field select{appearance:auto;display:block;padding-right:8px}.checks{display:grid;gap:16px}.amt{position:relative}.amt input{padding-right:50px!important}.amt span{position:absolute;top:13px;right:12px;color:var(--secondary)}.sum-list{display:grid;gap:12px}.sum-list .row{padding-bottom:12px;border-bottom:1px solid var(--soft);align-items:flex-start}.sum-list .row b{max-width:66%;text-align:right;overflow-wrap:anywhere}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--primary);color:white;border-radius:12px;padding:14px 20px;max-width:90%;width:max-content;box-shadow:var(--shadow);z-index:40}
+footer{padding:44px 0 48px;background:var(--soft);position:relative}footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}footer .footmark{width:100%}footer h3{font-size:23px;margin-bottom:8px}footer p{max-width:730px;font-size:14px;color:var(--secondary);margin-bottom:8px}
+@media(min-width:1500px){.how{padding-left:64px}.intro h1{font-size:76px}}
+@media(max-width:1150px){.wrap{width:calc(100% - 64px)}.layout{gap:24px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.bar-title{font-size:14px}.catgrid button{font-size:14px;gap:8px;padding:10px}.how{width:44%;padding:36px}.how h3,.how h2{font-size:22px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.how section{gap:18px}.how p{font-size:16px}.summary{gap:12px}.role{align-items:flex-start}.role p{font-size:16px}.layout aside .pbody{padding:20px}.intro p{font-size:19px}}
+@media(max-width:940px){.bar-title{display:none}.wrap{width:calc(100% - 48px)}.layout{grid-template-columns:1fr;gap:36px}.how{width:47%;padding:28px;gap:25px;border-radius:22px}.how .ring{--diam:46px}.how .ring:before{font-size:17px}.how section{gap:12px}.how h3{font-size:20px}.intro h1{font-size:clamp(44px,6.1vw,56px)}.intro p,.occasions>p{font-size:17px}.landing{gap:4%}.intro{width:49%}.step{font-size:14px;padding:8px}.progress{gap:20px;margin-bottom:32px}.progress .ring{--diam:78px}.steps{margin-left:-8px}.occasions{margin-top:80px}.tile{font-size:15px;padding:12px}.tiles{gap:10px}.tile .round-pic{width:46px;height:46px}aside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px 20px}aside>h3{grid-column:1/-1;margin-bottom:0}.side-note{margin-top:0}.catgrid button{font-size:15px}#root{padding:32px 0 64px}}
+@media(max-width:740px){.wrap{width:calc(100% - 32px)}.brand{gap:7px}.brand .mark{width:26px;height:26px}.logotype{width:117px}.topnav{gap:10px}#bar>.wrap{height:59px;gap:4px}.topnav .btn{font-size:14px;min-height:38px;padding:9px 13px;min-width:0}.testflag{font-size:11px;padding:5px 6px;max-width:78px}.landing{display:grid;gap:26px}.intro,.how{width:100%}.intro h1{font-size:clamp(40px,10.6vw,57px)}.intro p{font-size:16px;line-height:1.4}.how section{gap:16px}.how{gap:20px;padding:22px}.how h3{font-size:18px}.how p{font-size:15px}.quick{margin-top:20px}.occasions{margin-top:56px}.occasions>h2{font-size:30px}.tiles{grid-template-columns:1fr 1fr}.tile{flex-direction:column;gap:8px;text-align:center}.chips{margin:14px 0}.chips button{font-size:14px;padding:10px 12px;min-height:40px}.layout{gap:28px}#root{padding:24px 0 50px}.progress{display:block;position:relative;margin-bottom:20px;min-height:auto}.progress .ring{--diam:47px;position:absolute;left:0;top:0}.progress h1{font-size:clamp(24px,5vw,32px);padding-left:60px;min-height:47px;display:flex;align-items:center}.steps{margin:14px -4px 0;display:grid;grid-template-columns:.75fr 1.2fr 1.1fr 1fr;gap:4px}.step{border-top:3px solid #e7e0dc;font-size:12px;line-height:1.2;border-radius:0;justify-content:center;text-align:center;gap:4px;padding:8px 1px 2px}.step.past{border-color:#ffbda5}.step.here{background:none;color:var(--red);border-color:var(--red)}.step .i,.step .num{display:none}.box{padding:18px;border-radius:16px}h2,.recipient h2{font-size:22px;gap:8px}.desc,.role p{font-size:15px}.recipient .summary{margin-top:12px}.summary{margin-top:16px;padding:12px;border-radius:12px;gap:12px}.pick-links{gap:12px 14px;flex-wrap:wrap}.pick-links button{font-size:14px}.pick-head .under{font-size:13px}.role{margin-top:16px;flex-direction:column}.role .field{width:100%}.role .menu{width:100%}.fields{grid-template-columns:1fr;gap:14px}.part{margin-top:18px}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:6px}.catgrid button{padding:10px 8px;min-height:48px;gap:6px;font-size:14px}.catgrid .i{width:16px;height:16px}.catgrid button.chosen .tick{display:none}.actions{margin-top:18px}.actions .btn{padding:12px 16px;min-width:0;min-height:48px;font-size:16px}.layout aside{display:block}aside h3{margin-bottom:12px}.side-note{margin-top:12px}.pbody h3{min-height:unset}.btn{font-size:16px}.menu{max-height:min(46vh,314px);max-height:min(46svh,314px)}.pbody{padding:18px}.side-note h3{margin-bottom:4px}.pick-head{align-items:baseline}.howfunds{font-size:13px}.quiz{grid-template-columns:1fr}.footmark .brand{transform-origin:left center}footer{padding:32px 0}footer h3{font-size:20px}.file .cover{width:95px}.file .btn{padding:10px}.checks .check{align-items:flex-start}dialog{border-radius:18px}dialog .head{padding:16px}dialog .body{padding:0 16px 3px}dialog .controls{padding:14px 16px 18px}dialog .search{margin:0 16px 10px}.results .item{padding:9px 8px;gap:8px;font-size:14px}.results .mini-logo{width:40px;height:40px}.details{width:34px}.results{max-height:46svh}.info-link{font-size:14px}.item.subitem{margin-left:12px;width:calc(100% - 12px)}}
+@media(max-width:390px){.wrap{width:calc(100% - 24px)}.brand .logotype{width:97px}.testflag{font-size:10px;max-width:64px}.topnav{gap:6px}.topnav .btn{padding:8px 10px;font-size:13px}.box{padding:14px}.steps{margin-left:0;margin-right:0}.step{font-size:11px}.catgrid button{padding:8px 5px;font-size:12px}.pick-links button{font-size:13px}.hint-btn{font-size:12px}.catgrid .i{width:14px}.btn.sm{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+#modal .item:not(.chosen) .tick{display:none}.big-photo .round-pic{width:min(65vw,330px);height:min(65vw,330px);margin:auto}input:disabled{color:#98928f!important;background:#f6f4f3!important}.item,.lead{overflow-wrap:anywhere}#modal .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto)}#modal .catgrid button{font-size:14px}#modal .catgrid .i{width:16px}#modal .catgrid .tick{display:none}#modal .controls:empty{padding:10px}.howfunds button{margin-right:5px}.summary .lead{min-width:0}.tag{max-width:90%;overflow-wrap:anywhere}.role p{overflow-wrap:anywhere;min-width:0}
+@media(max-width:445px){#modal .catgrid button{font-size:13px;padding:8px;gap:4px}#modal .catgrid button .i{display:none}#modal .catgrid{gap:5px}.rowitem .item{padding:8px}.item .mini-logo{width:35px;height:35px}.results .item .sub{font-size:12px}.btn.sm{font-size:14px}.howfunds .under{margin-top:3px}}
+</style>
+</head>
+<body>
+<header id="bar"></header><main id="root"></main>
+<footer><div class="wrap"><div class="footmark"></div><div><h3>Делайте <em>добро</em> — повод найдётся!</h3><p>Учебный прототип для исследования. Публикация и переводы отключены. Используйте только вымышленные данные. Названия фондов приведены для примера, доступные сочетания с направлениями смоделированы.</p></div><button data-a="reset" class="under">Начать заново</button></div></footer>
+<dialog id="modal" aria-labelledby="modal-heading"></dialog><div role="status" id="toast" hidden></div>
+<noscript>Включите JavaScript для работы интерактивного прототипа.</noscript>
+<script>
+/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const icons={"HandHeart":"<path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\"/><path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\"/><path d=\"m2 15 6 6\"/><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","UsersRound":"<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","HeartHandshake":"<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\"/>","HeartPulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","PersonStanding":"<circle cx=\"12\" cy=\"5\" r=\"1\"/><path d=\"m9 20 3-6 3 6\"/><path d=\"m6 8 6 2 6-2\"/><path d=\"M12 10v4\"/>","Baby":"<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/><path d=\"M15 12h.01\"/><path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/><path d=\"M9 12h.01\"/>","Accessibility":"<circle cx=\"16\" cy=\"4\" r=\"1\"/><path d=\"m18 19 1-7-6 1\"/><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>","TreePine":"<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z\"/><path d=\"M12 22v-3\"/>","Siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","ShieldAlert":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","Cat":"<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z\"/><path d=\"M8 14v.5\"/><path d=\"M16 14v.5\"/><path d=\"M11.25 16.25h1.5L12 17l-.75-.75Z\"/>","Dog":"<path d=\"M11.25 16.25h1.5L12 17z\"/><path d=\"M16 14v.5\"/><path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/><path d=\"M8 14v.5\"/><path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","Bird":"<path d=\"M16 7h.01\"/><path d=\"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20\"/><path d=\"m20 7 2 .5-2 .5\"/><path d=\"M10 18v3\"/><path d=\"M14 17.75V21\"/><path d=\"M7 18a6 6 0 0 0 3.84-10.61\"/>","Fish":"<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z\"/><path d=\"M18 12v.5\"/><path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\"/><path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\"/><path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\"/><path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\"/>","Rabbit":"<path d=\"M13 16a3 3 0 0 1 2.24 5\"/><path d=\"M18 12h.01\"/><path d=\"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3\"/><path d=\"M20 8.54V4a2 2 0 1 0-4 0v3\"/><path d=\"M7.612 12.524a3 3 0 1 0-1.6 4.3\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","PartyPopper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\"/><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","AtSign":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8\"/>","Calendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","User":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","Wifi":"<path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/>","Cake":"<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"/><path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\"/><path d=\"M2 21h20\"/><path d=\"M7 8v3\"/><path d=\"M12 8v3\"/><path d=\"M17 8v3\"/><path d=\"M7 4h.01\"/><path d=\"M12 4h.01\"/><path d=\"M17 4h.01\"/>","CakeSlice":"<path d=\"M16 13H3\"/><path d=\"M16 17H3\"/><path d=\"m7.2 7.9-3.388 2.5A2 2 0 0 0 3 12.01V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8.654c0-2-2.44-6.026-6.44-8.026a1 1 0 0 0-1.082.057L10.4 5.6\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","HeartPlus":"<path d=\"m14.479 19.374-.971.939a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5a5.2 5.2 0 0 1-.219 1.49\"/><path d=\"M15 15h6\"/><path d=\"M18 12v6\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Megaphone":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","ImagePlus":"<path d=\"M16 5h6\"/><path d=\"M19 2v6\"/><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/>","Image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","CircleUserRound":"<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\"/><circle cx=\"12\" cy=\"11\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","CalendarHeart":"<path d=\"M12.127 22H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125\"/><path d=\"M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/>","House":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","Edit3":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","UserRoundPlus":"<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M19 16v6\"/><path d=\"M22 19h-6\"/>","Tent":"<path d=\"M3.5 21 14 3\"/><path d=\"M20.5 21 10 3\"/><path d=\"M15.5 21 12 15l-3.5 6\"/><path d=\"M2 21h20\"/>","BadgeHelp":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><line x1=\"12\" x2=\"12.01\" y1=\"17\" y2=\"17\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","PawPrint":"<circle cx=\"11\" cy=\"4\" r=\"2\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><circle cx=\"20\" cy=\"16\" r=\"2\"/><path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","HelpingHand":"<path d=\"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14\"/><path d=\"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 13 6 6\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","Link2":"<path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Bold":"<path d=\"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8\"/>","Italic":"<line x1=\"19\" x2=\"10\" y1=\"4\" y2=\"4\"/><line x1=\"14\" x2=\"5\" y1=\"20\" y2=\"20\"/><line x1=\"15\" x2=\"9\" y1=\"4\" y2=\"20\"/>","Underline":"<path d=\"M6 4v6a6 6 0 0 0 12 0V4\"/><line x1=\"4\" x2=\"20\" y1=\"20\" y2=\"20\"/>","List":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","Quote":"<path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/><path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/>","Drama":"<path d=\"M10 11h.01\"/><path d=\"M14 6h.01\"/><path d=\"M18 6h.01\"/><path d=\"M6.5 13.1h.01\"/><path d=\"M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3\"/><path d=\"M17.4 9.9c-.8.8-2 .8-2.8 0\"/><path d=\"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7\"/><path d=\"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4\"/>","HandHelping":"<path d=\"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14\"/><path d=\"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 13 6 6\"/>","Gem":"<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/><path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/><path d=\"M2 9h20\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","BriefcaseBusiness":"<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","FerrisWheel":"<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 2v4\"/><path d=\"m6.8 15-3.5 2\"/><path d=\"m20.7 7-3.5 2\"/><path d=\"M6.8 9 3.3 7\"/><path d=\"m20.7 17-3.5-2\"/><path d=\"m9 22 3-8 3 8\"/><path d=\"M8 22h8\"/><path d=\"M18 18.7a9 9 0 1 0-12 0\"/>","TreeDeciduous":"<path d=\"M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z\"/><path d=\"M12 19v3\"/>","Church":"<path d=\"M10 9h4\"/><path d=\"M12 7v5\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9\"/><path d=\"M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14\"/>","School":"<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 4.933V21\"/><path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\"/><path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\"/><path d=\"M6 4.933V21\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/>","Hospital":"<path d=\"M12 7v4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M14 9h-4\"/><path d=\"M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2\"/><path d=\"M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16\"/>","Bone":"<path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","HandCoins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>"};
+'use strict';
+const $=q=>document.querySelector(q);
+const root=$('#root'),bar=$('#bar'),modal=$('#modal');
+const esc=v=>String(v??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
+const icon=(n,s=18)=>`<svg class="i" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="--sz:${s}px" viewBox="0 0 24 24">${icons[n]||icons.Heart}</svg>`;
+const tick=`<span class="tick">${icon('Check',18)}</span>`;
+const btn=(a,label,cls='',attrs='')=>`<button type="button" class="${cls}" data-a="${esc(a)}" ${attrs}>${label}</button>`;
+const back=(a='close')=>btn(a,icon('ArrowLeft')+'Назад','btn sm ghost');
+const img=(url,alt='')=>url?`<img draggable="false" alt="${esc(alt)}" src="${esc(url)}" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+const assets='https://file.donation.ru:4443/';
+const photos=['119d4065e5c2ff48094629d0ea8528c4_r_birthday','5939f1ca252b5eaaee863297d1edf2ff_r_anniversary-date','a59a58c7be9d52076c3e7d8fb7640ef4_r_wedding-day','96d54914adfa8ea4c5650182c1182865_r_memorable-date','f7d6a1ebb0ee425b67a7992367d3e257_r_valentines','6f233bb701499b6726f3a1f433b3afb8_r_anniversary','6a455cd905c6b87632c3a26f45e657e5_r_new-year','2eccf0b7cf016a117555b62a0567f8f9_r_christmas'];
+const birthday='День рождения',just='Хочу помочь',pets='Животные',all='Всем сразу';
+const occasions=[
+['Добрый праздник','Cake',[birthday,'Годовщина','День свадьбы','Важная дата','День влюблённых','Юбилей','Новый год','Рождество','Женский день','Масленица','Пасха','День матери','День детей','День защитника','День профессии']],
+['Добрая инициатива','Sparkles',['Встреча друзей','Достижение','Челлендж',just,'Просто так','Счастливый случай','Добрый день','Путешествие','Мечта','Добрый поступок','Конкурс','Победа','Волонтёрство','Хорошая привычка','Подарок']],
+['Доброе мероприятие','PartyPopper',['Марафон','Мастер-класс','Спектакль','Лекция','Чаепитие','Забег','Матч','Соревнование','Вечеринка','Концерт','Выставка','Фестиваль','Турнир','Семинар','Тренинг','Экскурсия']],
+['Свой повод','Pencil',['Свой повод']]];
+const occAll=occasions.flatMap(x=>x[2]);
+const cats=[
+['Дети','Детям','Baby',['Помощь детям-сиротам','Поддержка семей','Образование','Лечение детей']],
+['Подростки','Подросткам','PersonStanding',['Наставничество','Образование','Спорт']],
+['Взрослые','Взрослым','UserRound',['Сложная жизненная ситуация','Восстановление здоровья','Поиск работы']],
+['Пожилые','Пожилым','HeartHandshake',['Помощь на дому','Уход','Общение']],
+['Нуждающиеся','Нуждающимся','ShieldAlert',['Продуктовая помощь','Одежда','Помощь бездомным людям']],
+['Тяжелобольные','Тяжелобольным','Stethoscope',['Лечение','Реабилитация','Паллиативная помощь']],
+['С инвалидностью','С инвалидностью','Accessibility',['Инклюзия','Доступная среда','Реабилитация']],
+['Пострадавшие','Пострадавшим','Siren',['Экстренная помощь','Стихийные бедствия','Поиск пропавших']],
+[pets,'Животным','Cat',['Бездомные животные','Кормление и уход','Лечение и стерилизация','Пристройство животных','Приюты для собак','Приюты для кошек','Домашние животные','Дикие животные','Редкие виды','Ликвидация аварий','Природные катаклизмы']],
+['Природа','Природе','TreePine',['Сохранение лесов','Защита водоёмов','Редкие виды']],
+['Общество','Обществу','Building2',['Забота о городе','Культура','Волонтёрство']],
+[all,all,'HandHeart',[]]];
+const catBy=n=>cats.find(c=>c[0]===n)||cats[11];
+const petThemes=cats[8][3];
+const profiles=[
+['БФ «Маленькие друзья с большим сердцем»','Помощь бездомным животным, уход и поиск дома.',[0,1,2,3],'24467/5e63db0ecc296b7be5581d0a7b5cc102_261202.png','PawPrint'],
+['Банк еды «Русь»','Собирает и передаёт корм приютам для животных.',[0,1],'20130/518f61983616397313d4c725a071446c_261216.png','HandHeart'],
+['Кот и пёс','Помогает кошкам и собакам в приюте, лечит животных и ищет им дом.',[0,1,2,3,4,5],'27139/1d6483f16b96032df442190b097bcaaf_261208.png','Dog','Ижевск','АНО ЦРЖ «Раздолье» заботится о животных в приюте «Кот и пёс» и центре «Раздолье». Команда помогает животным восстановиться и привлекает волонтёров.'],
+['БФ Оливия','Помогает бездомным кошкам и собакам найти семью.',[0,1,2,3,4,5],'27079/3b96ae5147096823fdcb0d3c9aeb2588_261202.svg','House','Санкт-Петербург'],
+['АНО «Дом Зайца»','Спасение и реабилитация зайцев и других диких животных.',[7,8],'27046/d5306f2a29f87ac136568ec62f69ff8f_261202.png','Rabbit'],
+['АНО «Одной Крови»','Донорство крови и ветеринарная помощь животным.',[2,6],'26987/a00ce20a70d08516fb72a0a147720396_261202.png','HeartPulse'],
+['Центр помощи животным «Доброе Сердце»','Забота о животных, оказавшихся без хозяев.',[0,1,2,3,4],'26756/9f7e3ccb600ddf558590ac4f0774c7da_261202.png','Heart'],
+['Приют «Шуйские Хвостики»','Содержание животных в приюте и поиск новых хозяев.',[0,1,2,3,4,5],'26679/8ce4b59c2d922e4180eee7d84aec0b7a_261202.png','Dog'],
+['БФ «Остров добра»','Помощь животным в сложных ситуациях.',[0,1,2,3],'26642/91dae3b1c59aa7e84aeb356efbaed627_261202.png','HandHeart'],
+['Фонд «Дорог Каждый»','Забота о животных и их лечение.',[0,1,2,3,6],'26507/d3cde28764a7d5391cbc46ec37b0e577_261202.png','HeartHandshake'],
+['Фонд «Проект Майский день»','Спасение животных, реабилитация и уход.',[1,2,6],'26506/6e9e392212a5b210f976324c854b45f7_261202.png','Sun'],
+['БФ «Планета кошек»','Помощь кошкам, лечение и поиск дома.',[0,1,2,3,5],'26498/0e85c458f492ad4d17e7c1c09d626a9e_261202.png','Cat']
+];
+const funds=profiles.map(([name,desc,ids,pic,ic,city,about],id)=>({name,desc,dirs:ids.map(i=>petThemes[i]),pic:assets+'uploads/funds/'+pic,ic,city,about,id,cat:pets}));
+const extra=[
+[0,'Подари жизнь','Помощь детям с онкологическими и другими тяжёлыми заболеваниями.',[3]],
+[0,'Волонтёры в помощь детям-сиротам','Забота о детях без попечения родителей и поддержка семей.',[0,1,2]],
+[1,'Старшие Братья Старшие Сёстры','Индивидуальное наставничество для подростков.',[0,1]],
+[2,'Живой','Поддержка взрослых, которым необходимо лечение.',[0,1]],
+[3,'Старость в радость','Помощь пожилым людям дома и в учреждениях.',[0,1,2]],
+[4,'Ночлежка','Помощь людям без дома.',[0,1,2]],
+[5,'Вера','Поддержка хосписов и паллиативной помощи.',[2]],
+[6,'Перспектива','Поддержка людей с инвалидностью и развитие доступной среды.',[0,1]],
+[7,'ЛизаАлерт','Поиск пропавших людей.',[0,2]],
+[9,'Заповедное посольство','Поддержка особо охраняемых природных территорий.',[0,1,2]],
+[10,'Друзья','Развитие благотворительности и профессионального волонтёрства.',[2]]];
+extra.forEach(([i,name,desc,ds])=>funds.push({id:funds.length,cat:cats[i][0],name,desc,dirs:ds.map(x=>cats[i][3][x]),ic:cats[i][2]}));
+const roles=['Я','Группа людей','Организация'];
+const headings=['Каждый повод может стать событием','Каждый повод может стать событием','Определите, кого будете поддерживать','Немного данных об авторе события','Что, где и когда вы планируете организовать','Вдохновляйте своей историей, не жалея слов','Финальный шаг для создания вашего события'];
+const test={name:'Алекс',email:'test@example.org',title:'День рождения друга',story:'В честь дня рождения друга мы хотим вместе помочь животным.'};
+const interview=new URLSearchParams(location.search).get('step')==='3'||location.hash==='#interview';
+function defaults(draft=false){return {step:draft?3:0,occ:draft?birthday:just,cat:draft?pets:all,dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(draft?test:{})}}
+let st=defaults(interview),group=0,expanded=false,menu='',focusOrigin=null,panel='',temp={},timer,finalised=false;
+const ctf=()=>funds[st.fid], cat=()=>catBy(st.cat);
+const occLabel=()=>st.occ==='Свой повод'?(st.custom||'Свой повод'):st.occ;
+const selection=()=>[ctf()?.name,st.dir].filter(Boolean).join(' · ')||st.cat;
+const directionTitle=s=>petThemes.slice(1,6).includes(s)?'Бездомные животные, '+s.toLowerCase():s;
+const euro=v=>Number(v||0).toLocaleString('ru-RU')+' ₽';
+const fundLogo=f=>`<span class="mini-logo">${icon(f.ic,24)}${img(f.pic)}</span>`;
+function occasionPic(n){
+ const i=occAll.indexOf(n),source=i<8&&i>=0?assets+'imgproxy/fit/400/400/ce/uploads/tmp/mvp/'+photos[i]+'.jpg':n===just?'https://www.donation.ru/www_static/want-to-help-CsqJVrec.jpg':'';
+ return `<span class="round-pic" style="color:${['#c54160','#8361ad','#9f6218','#346857'][i%4]};background:${['#fbe3db','#efe1ff','#ffefc9','#dceddd'][i%4]}">${icon(occasions.find(g=>g[2].includes(n))?.[1]||'Gift',19)}${img(source)}</span>`;
+}
+const logo=()=>btn('home',`<span class="mark"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27C-6 13 6 -1 15 8C24 -1 36 13 15 27Z" fill="#ffeff5" stroke="#fffafb" stroke-width="1.5"/></svg></span><svg aria-hidden="true" viewBox="0 0 154 24" class="logotype" fill="none" stroke="#de0012" stroke-width="2.65"><path d="M2 3h6a9 9 0 0 1 0 18H2Z"/><circle cx="32" cy="12" r="9.7" stroke="#ffc3aa"/><path d="M32 2.3A9.7 9.7 0 0 1 41.7 12M48 22.5V2.8h.6l13.8 18.4H63V1.6M68 22L76 2.9h1L85 22M71 15.8H82M86 3H103M94.5 3V22M109 2V22M138 22V2.8h.6L152 21.3h.5V1.6"/><circle cx="123.5" cy="12" r="9.7"/><path d="M115.1 7A9.7 9.7 0 0 1 123.5 2.3" stroke="#ffc3aa"/></svg>`,'brand','aria-label="В начало прототипа Donation"');
+function avatar(){return `<span class="round-pic">${icon('UserRound')}${img(st.photo||assets+'uploads/mvpGallery/avatars/34/c324e0beddb39540fbde64a6f55d12a5_251110.png')}</span>`}
+// Local illustration for offline use and custom events.
+function coverArt(){
+ const b=st.occ===birthday,colors=b?['#bde8ed','#75b9cf']:['#a578d5','#6a4092'];
+ const dots=Array.from({length:36},(_,i)=>`<ellipse cx="${i*131%600}" cy="${(i*57+12)%183}" rx="${1+i%3}" ry="${i%4+1}" fill="${['#faab3b','#fb6b5c','#fff4d9','#e34c94'][i%4]}" opacity=".82"/>`).join('');
+ return `<svg class="art" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cv-b" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient><linearGradient id="cv-r"><stop stop-color="#802775"/><stop offset=".52" stop-color="#ea51c8"/><stop offset="1" stop-color="#922a80"/></linearGradient><linearGradient id="cv-p" x2=".7" y2=".6"><stop stop-color="#373039"/><stop offset="1" stop-color="#151319"/></linearGradient></defs><rect width="600" height="400" fill="url(#cv-b)"/>${dots}<g transform="translate(95 230) rotate(-23)"><rect x="-157" y="-141" width="342" height="295" rx="6" fill="#240e32" opacity=".3"/><rect x="-168" y="-150" width="342" height="296" fill="url(#cv-p)" rx="4"/><path fill="url(#cv-r)" d="M-20 -150h44v296h-44z"/><path fill="url(#cv-r)" d="M-168 -30h342v42h-342z"/><path d="M2 -9 C-76 -110 -198 29 1 -11C53 -81 196 -4 1 -9" fill="none" stroke="url(#cv-r)" stroke-width="23" stroke-linecap="round"/><path d="M-4 -9Q85 17 74 105L94 77L110 98Q106 10 5 -11M0 -9Q-95 15 -86 97L-71 81L-49 90Q-64 25 0 -7" fill="url(#cv-r)"/><circle r="23" cy="-10" fill="url(#cv-r)"/></g></svg>`;
+}
+function cover(tag=true){return `<div class="cover">${coverArt()}${img(st.cover||(st.occ===birthday?assets+'uploads/mvpGallery/covers/11/f1a2b98930b3f142f05893585dde22a4_251111.jpg':''))}${tag?`<span class="tag">${esc(occLabel())}</span>`:''}</div>`}
+
+
+function header(){
+ const f=ctf();
+ bar.innerHTML=`<div class="wrap">${logo()}${f?btn('info:'+f.id,fundLogo(f)+`<span><b>${esc(f.name)}</b><small>${f.city?icon('MapPin',14)+' '+f.city:'Об организации'}</small></span>`,'bar-title'):`<div class="bar-title">${headings[st.step]}</div>`}<div class="topnav">${btn('demo','Учебный прототип','testflag')}${btn('home','В начало','btn sm red')}</div></div>`;
+}
+const ring=(p,n='')=>`<div class="ring" aria-hidden="true" style="--pct:${p}%" data-index="${n}"></div>`;
+function picker(type,label,body){return `<div class="field">${label?`<span>${label}</span>`:''}${btn('menu:'+type,body+icon('ChevronDown',16),'picker','aria-haspopup="listbox" aria-expanded="false" aria-label="'+(type==='occ'?'Повод':type==='cat'?'Кому помогаем':'Кто создаёт сбор')+'"')}${type==='cat'&&st.cat===all&&st.fid===null?btn('quiz','Помочь выбрать?','hint-btn under'):''}</div>`}
+function progress(){
+ const s=st.step,g=Math.min(4,s);
+ return `<div class="progress">${ring([0,14.3,28.6,42.85,57.14,71.43,85.71][s])}<div><h1>Создание доброго события</h1><div class="steps" aria-label="Шаги создания события">${['Повод','Кому помогаем','Кто помогает','О событии'].map((x,i)=>`<span class="step ${g>i+1?'past':g===i+1?'here':''}" ${g===i+1?'aria-current="step"':''}>${g>i+1?icon('Check',16):`<span class="num">${i+1}</span>`}${x}</span>`).join('')}</div></div></div>`
+}
+const req='<em aria-hidden="true">*</em>';
+function field(id,label,placeholder,type='text',ic='',needed=false,extra=''){
+return `<label class="field"><span>${ic?icon(ic,16):''}${label} ${needed?req:''}</span><input id="${id}" data-bind="${id}" type="${type}" value="${esc(st[id])}" placeholder="${esc(placeholder)}" ${needed?'required':''} ${extra} autocomplete="off" maxlength="${id==='title'?100:80}"></label>`}
+function selectField(id,label,list){return `<label class="field"><span>${label}</span><select data-bind="${id}">${list.map(v=>`<option value="${esc(v)}" ${st[id]==v?'selected':''}>${id==='goal'?euro(v):esc(v)}</option>`).join('')}</select></label>`}
+const check=(id,label)=>`<label class="check"><input type="checkbox" data-bind="${id}" ${st[id]?'checked':''}>${label}</label>`;
+function landing(){
+ const points=[['Выберите повод','День рождения, праздник или просто хороший день'],['Поделитесь с близкими','Отправьте ссылку в соцсети и друзьям в мессенджере'],['Совершаем добро вместе','Собранные средства поступают нуждающимся – без комиссий']];
+ const x=occasions[group][2];
+ return `<div class="landing"><div class="intro"><h1>Ваше доброе событие</h1><p>День рождения, праздник, челлендж, спортивное или другое мероприятие, которое можно посвятить благотворительности.</p>
+ <div class="box quick">${picker('occ','Повод',occasionPic(st.occ)+`<span>${esc(occLabel())}</span>`)}
+ ${st.occ==='Свой повод'?field('custom','Ваш повод','Например, встреча выпускников','text','',true):''}
+ ${picker('cat','Кому помогаем',ctf()?fundLogo(ctf())+`<span>${esc(selection())}</span>`:icon(cat()[2],16)+`<span>${esc(st.dir||cat()[1])}</span>`)}
+ ${ctf()?btn('funds','Изменить фонд','under link-pick'):''}
+ ${btn('next','Создать событие'+icon('ArrowRight',20),'btn red block')}</div></div>
+ <div class="how"><h2>Как это работает</h2>${points.map(([title,text],i)=>`<section>${ring([33.3,66.6,100][i],i+1)}<div><h3>${title}</h3><p>${text}</p></div></section>`).join('')}</div></div>
+ <section class="occasions"><h2>Подходящий повод есть всегда</h2><p>День рождения, праздник, мероприятие или просто желание помочь – всегда есть повод для добрых дел. Делайте добро — повод найдётся!</p>
+ <div class="chips">${occasions.map(([title,ic],i)=>btn('group:'+i,icon(ic)+title,group===i?'active':'','aria-pressed="'+(group===i)+'"')).join('')}</div>
+ <div class="tiles">${x.slice(0,expanded?x.length:8).map(n=>btn('tile:'+occAll.indexOf(n),occasionPic(n)+n,'tile')).join('')}</div>
+ ${x.length>8?btn('more',(expanded?'Свернуть':'Смотреть все')+icon(expanded?'ChevronUp':'ChevronDown',16),'under part'):''}
+ </section>`;
+}
+function occasion(){
+ return `<div class="box"><h2>${icon('Gift',24)}Повод для доброго события</h2><p class="desc">Выберите событие, которое хотите посвятить благотворительности.</p><div class="part">${picker('occ','Повод',occasionPic(st.occ)+esc(occLabel()))}</div>${st.occ==='Свой повод'?`<div class="part">${field('custom','Ваш повод','Название повода','text','',true)}</div>`:''}</div>`
+}
+const mini=(a,ic,t)=>btn(a,icon(ic,16)+t,'under');
+function helpBlock(compact){
+ const f=ctf(),show=st.dir||f;
+ const subject=f?fundLogo(f):icon(cat()[2],19);
+ const summary=compact?btn(f?'info:'+f.id:'categories',subject+`<span class="break">${esc(selection())}</span>`+icon(f?'Info':'ChevronDown',16),'lead'):`<span class="break"><b>Вы выбрали</b> — ${esc(f?selection():st.dir?directionTitle(st.dir):st.cat)}</span>`;
+ let explanation=f?(st.dir?'Пожертвования получит выбранный фонд на указанное направление.':'Все пожертвования получит выбранный фонд.'):(st.cat===all?'Фонды разных направлений получают пожертвования по очереди. Суммы могут различаться.':'Фонды этого направления получают пожертвования по очереди. Суммы могут различаться.');
+ return `<div class="summary">${summary}<div class="pick-links">${mini('topics','Target',st.dir?'Изменить направление':'Уточнить направление')}${mini('funds','Heart',f?'Изменить фонд':'Выбрать фонд')}</div></div>
+ <div class="howfunds">${icon('Info',16)}<div>${explanation} ${f?btn('info:'+f.id,'О фонде','under'):btn('distribution','Как это работает?','under')} ${f&&st.dir?btn('no-fund','Оставить только направление','under'):''} ${show?btn('general','Оставить только категорию','under'):''}</div></div>`
+}
+function categoryGrid(){return `<div class="catgrid">${cats.map(([n,,ic],i)=>btn('category:'+i, icon(ic,19)+n+(st.cat===n?tick:''),st.cat===n?'chosen':'','aria-pressed="'+(st.cat===n)+'"')).join('')}</div>`}
+function helpStep(){
+ return `<div class="box"><h2>${icon('HandHeart',24)}Кому поможет ваше событие</h2>
+ <p class="desc">Выберите направление помощи или конкретный фонд. Если фонд принимает пожертвования на выбранную цель, можно указать и фонд, и направление.</p>
+ <div class="pick-head part"><h3>Выберите направление помощи</h3>${mini('quiz','CircleHelp','Помочь выбрать?')}</div>${categoryGrid()}${helpBlock(false)}</div>`
+}
+function author(){
+ const r=st.role;
+ return `<section class="box recipient"><div class="pick-head"><h2>${icon('HandHeart',24)}Кому помогаем</h2>${mini('categories','Pencil','Изменить категорию')}</div>${helpBlock(true)}</section>
+ <div class="box"><h2>${icon('UsersRound',24)}Кто создает сбор</h2><p class="desc">Сбор может создать человек, группа людей или организация. Выберите вариант, который подходит для вашего события. Анонимные события не вызывают доверия.</p>
+ <div class="role">${picker('role','',roles[r])}<p>${r?'создаёт':'создаю'} сбор в поддержку: <b>${esc(selection())}</b> по случаю: <b>${esc(occLabel())}</b></p></div>
+ <div class="fields part">${field('name','Ваше имя','Введите ваше имя','text','UserRound',true)}${field('surname','Ваша фамилия','Введите вашу фамилию','text','UserRound')}${field('email','Ваш email','Введите ваш email','email','AtSign',true)}${field('dob','Ваш день рождения','','date','CalendarDays',false,'max="'+new Date().toISOString().slice(0,10)+'"')}${r?`<div class="full">${field('org',r===1?'Название группы':'Название организации','Введите название','text','UsersRound',true)}</div>`:''}</div>
+ <div class="sub demo">Только тестовые данные. ${btn('fill','Заполнить примером','under')}</div></div>`
+}
+function uploader(id,title,info){
+ let prev=id==='photo'?avatar():id==='cover'?cover(false):st.insert?`<div class="cover">${img(st.insert)}</div>`:'';
+ return `<div><span class="label">${title}</span><div class="file">${prev?btn('enlarge:'+id,prev,'','aria-label="Увеличить изображение"'):''}${btn('upload:'+id,icon('Upload',16)+'Загрузить','btn sm ghost')}${st[id]?btn('remove:'+id,icon('Trash2'),'close','aria-label="Убрать изображение"'):''}<input type="file" id="file-${id}" accept="image/jpeg,image/webp,image/png" hidden></div><p class="tiny" style="margin-top:7px">${info}</p></div>`;
+}
+function eventInfo(){return `<div class="box"><h2>${icon('CalendarDays',24)}Информация о вашем событии</h2><p class="desc">Заголовок события должен быть кратким и побуждать к действию.</p><p class="desc">Фотографии лучше слов объяснят, почему важно поддержать инициативу.</p>
+ <div class="fields part">${field('title','Заголовок события','Напишите как короткий призыв','text','',true)}
+ <div class="field"><div class="row between"><span class="label">Город проведения ${req}</span>${check('online','Онлайн')}</div><input data-bind="city" aria-label="Город проведения" placeholder="${st.online?'—':'Укажите город'}" value="${st.online?'':esc(st.city)}" ${st.online?'disabled':'required'}></div>
+ ${uploader('photo','Ваше фото','Формат 1:1, до 1 МБ')}${uploader('cover','Обложка события','Формат 3:2, до 3 МБ')}
+ <div class="field"><div class="row between"><span class="label">Дата события</span>${check('noDate','без даты')}</div><input data-bind="date" aria-label="Дата события" type="${st.noDate?'text':'date'}" value="${st.noDate?'—':esc(st.date)}" ${st.noDate?'disabled':'required'}></div></div></div>`}
+function story(){
+ const controls=[['bold','Bold','Полужирный'],['italic','Italic','Курсив'],['underline','Underline','Подчёркнутый'],['insertUnorderedList','List','Список'],['insertOrderedList','ListOrdered','Нумерованный список'],['undo','Undo2','Отменить действие']];
+ return `<div class="box"><h2>${icon('FileText',24)}Расскажите о событии</h2><p class="desc">Начните с описания, какое доброе событие вы хотите организовать.</p><p class="desc">Это поможет людям лучше понять вашу благотворительную инициативу.</p><div class="part"><span class="label">Расскажите о событии во всех деталях ${req}</span><div class="tools" style="margin-top:8px">${controls.map(([action,ic,n])=>btn('format:'+action,icon(ic,17),'','title="'+n+'" aria-label="'+n+'"')).join('')}</div><div class="content" id="story" role="textbox" aria-multiline="true" aria-label="Описание события" contenteditable="true" data-placeholder="Расскажите о вашей инициативе">${st.storyHTML||esc(st.story)}</div></div><div class="part">${uploader('insert','Добавьте в описание фотографии (горизонтального формата)','Используйте тестовое изображение до 3 МБ.')}</div></div>`
+}
+const moneyField=(k,title)=>`<label class="field"><span>${title}</span><div class="amt"><input type="number" step="1" min="1" max="10000000" required data-bind="${k}" value="${esc(st[k])}"><span>руб</span></div></label>`;
+function settings(){return `<div class="box"><h2>${icon('Settings2',24)}Настройка параметров сбора</h2><p class="desc">Вы можете по своему усмотрению установить параметры сбора или оставить значения по умолчанию, если они вас полностью устраивают.</p><div class="fields part">${selectField('action','Текст кнопки действия',['Поддержать','Помочь','Пожертвовать','Сделать подарок'])}${moneyField('minimum','Минимальное пожертвование')}${moneyField('recommended','Рекомендуемое пожертвование')}${selectField('goal','Начальная цель сбора',[5000,10000,15000,20000,30000,50000,100000,250000,500000,1000000])}</div><div class="checks part">${check('increase','Увеличивать цель сбора при её достижении')}${check('show','Отображать список пожертвований')}${check('private','Сделать событие приватным')}${check('thanks','Благодарность за пожертвование')}${st.thanks?field('thankText','Текст благодарности','Спасибо за поддержку!'):''}</div><div class="notice part">${icon('Info',17)}Это учебный макет. Сбор не будет опубликован, деньги не переводятся.</div></div>`}
+const note=[
+ [],
+ ['Gift','Любой повод','Посвятите сбор своему событию или организуйте его в честь близкого человека.'],
+ ['Info','Помогайте многим','На платформе нельзя открывать сбор денег на свои собственные нужды. Все средства перечисляются в пользу благотворительных программ.'],
+ ['Eye','Автор события','Личная информация необходима, чтобы ваши знакомые понимали, кто именно просит их совершить пожертвование.'],
+ ['Image','Обложка события','Покажите друзьям, как будет выглядеть ваше событие. Используйте вымышленные данные.'],
+ ['FileText','Подробное описание','Расскажите, почему вы выбрали эту цель и как друзья могут помочь.'],
+ ['Settings2','Параметры сбора','Проверьте выбранное направление, фонд и сумму перед завершением.']];
+function preview(){
+ const name=(st.role?st.org:[st.name,st.surname].filter(Boolean).join(' '))||(st.role?roles[st.role]:'Ваше имя'),n=note[st.step];
+ return `<h3>${st.step===5?'Описание события':'Превью события'}</h3><article class="preview">${cover()}<div class="pbody"><div class="by break">${avatar()}${esc(name)}</div><h3>${esc(st.title||'Название события')}</h3>
+ ${st.step===5?`<p class="story">${esc(st.story)}</p>${st.insert?`<div class="cover">${img(st.insert)}</div>`:''}`:''}
+ <p class="place">${st.online?icon('Wifi',14)+'Онлайн':icon('MapPin',14)+esc(st.city||'Город проведения')} ${!st.noDate&&st.date?' · '+esc(st.date.split('-').reverse().join('.')):''}</p>
+ <p>Помогаем: <span id="preview-for">${esc(ctf()?.name||st.cat)}</span></p>${st.dir?`<p class="narrow">${esc(st.dir)}</p>`:''}
+ ${st.step===6?`<div class="money"><div class="row between"><b>Цель сбора</b><strong>${euro(st.goal)}</strong></div><div class="meter"></div>${st.private?`<p>${icon('LockKeyhole',16)} По ссылке</p>`:''}<p class="muted">${esc(st.action)} · от ${euro(st.minimum)}</p></div>`:''}</div></article>
+ <section class="side-note"><h3>${icon(n[0],16)}${n[1]}</h3><p>${st.step===2&&ctf()?'Все средства перечисляются выбранной организации. '+esc(ctf().name)+'.':n[2]}</p></section>`
+}
+function render(toTop=false){
+ closeMenu();header();document.querySelector('.footmark').innerHTML=logo();
+ const s=st.step;
+ root.innerHTML=`<div class="wrap">${!s?landing():progress()+`<div class="layout"><div class="left">${[null,occasion,helpStep,author,eventInfo,story,settings][s]()}<div class="actions">${btn('prev',icon('ArrowLeft',20)+'Назад','btn ghost')}${btn('next',(s===6?'Создать событие':'Дальше')+icon('ArrowRight',20),'btn red')}</div></div><aside>${preview()}</aside></div>`}</div>`;
+ if(toTop)window.scrollTo(0,0);
+}
+
+
+
+function closeMenu(){
+ document.querySelectorAll('.menu').forEach(el=>el.remove());
+ document.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));menu='';
+}
+function dropdown(t,el){
+ const same=menu===t;closeMenu();if(same)return;
+ const item=(act,title,pic,active)=>btn(act,pic+title+(active?tick:''),'option','role="option" aria-selected="'+Boolean(active)+'"');
+ let html=t==='role'?roles.map((x,i)=>item('role:'+i,x,'',st.role===i)).join(''):t==='occ'?occasions.map(([n,ic,opts])=>`<div class="group-name">${icon(ic,16)} ${n}</div>${opts.map(v=>item('occ:'+occAll.indexOf(v),v,occasionPic(v),v===st.occ)).join('')}`).join(''):
+ [11,0,1,2,3,4,5,6,7,8,9,10].map(i=>item('category:'+i,cats[i][1],icon(cats[i][2],17),st.cat===cats[i][0]&&!ctf())).join('')+item('direct','Конкретному фонду',icon('Heart',17),!!ctf());
+ let pos=el.getBoundingClientRect(),above=pos.top>365&&innerHeight-pos.bottom<310;
+ let box=document.createElement('div');box.className='menu'+(above?' above':'');box.setAttribute('role','listbox');box.setAttribute('aria-label',el.getAttribute('aria-label'));box.innerHTML=html;el.after(box);el.setAttribute('aria-expanded','true');menu=t;
+ const active=box.querySelector('[aria-selected=true]');
+ if(active&&t!=='occ')box.scrollTop=Math.max(0,active.offsetTop-box.clientHeight/2);
+ if(!above&&innerHeight-pos.bottom<205)el.scrollIntoView({block:'center'});
+ if(above)box.style.maxHeight=Math.min(pos.top-80,350)+'px';
+}
+function toast(msg){const el=$('#toast');clearTimeout(timer);el.textContent=msg;el.hidden=false;timer=setTimeout(()=>el.hidden=true,3200)}
+function display(kind,title,ic,body,controls='',search=''){
+ closeMenu();if(!modal.open)focusOrigin=document.activeElement;panel=kind;
+ modal.innerHTML=`<div class="head"><h2 id="modal-heading">${icon(ic,20)}${esc(title)}</h2>${btn('close',icon('X',20),'close','aria-label="Закрыть"')}</div>${search}<div class="body">${body}</div><div class="controls">${controls||btn('close','Закрыть','btn sm red')}</div>`;
+ if(!modal.open)modal.showModal();modal.querySelector('.body').scrollTop=0;modal.scrollTop=0;
+}
+function closePopup(){if(modal.open)modal.close();panel='';modal.innerHTML='';if(focusOrigin?.isConnected)focusOrigin.focus({preventScroll:true});focusOrigin=null}
+function apply(vals){Object.assign(st,vals);closePopup();render()}
+const ok=(a,label='Готово')=>btn(a,label,'btn sm red');
+const cancel=()=>btn('close','Отменить','btn sm ghost');
+const notice=t=>`<div class="notice">${icon('Info',16)}<span>${t}</span></div>`;
+function confirmChange(label,copy,act){
+ display('confirm',label,'Info',`<p>${esc(copy)}</p>`,btn('close','Оставить как есть','btn sm ghost')+ok(act,'Изменить'));
+}
+function categoryDialog(from='normal'){
+ display('categories','Кому помогаем','HandHeart',`<div class="pick-head"><span class="sub">Выберите категорию помощи</span>${mini('quiz','CircleHelp','Помочь выбрать?')}</div>${categoryGrid()}`,cancel()+ok('close'));temp={from};
+}
+function category(i,confirmed=false){
+ const name=cats[i][0];
+ if(!confirmed&&st.cat!==name&&(st.fid!==null||st.dir))return confirmChange('Изменить категорию?','Если выбрать «'+name+'», мы снимем текущий выбор «'+selection()+'».','forceCat:'+i);
+ const topics=panel==='categories'&&temp.from==='topics';
+ if(name===st.cat&&!(!st.step&&st.fid!==null)){closeMenu();closePopup();return}
+ apply({cat:name,dir:'',fid:null});if(topics&&name!==all)openTopics();
+}
+function fundsOpen(direct=false,restore=false){
+ if(!restore)temp={direct,selected:st.fid,q:'',dir:direct?'':st.dir,cat:direct?all:st.cat};
+ const filtered=temp.dir&&temp.cat!==all;
+ const search=`<div class="search"><input autocomplete="off" type="search" aria-label="Поиск фонда" placeholder="${temp.cat===all?'Поиск по названию фонда':'Поиск среди фондов категории «'+esc(temp.cat)+'»'}" value="${esc(temp.q)}" id="fundquery">${btn('clear',icon('X',16),'','aria-label="Очистить поиск"')}</div>`;
+ const state=filtered?`<div class="secondary-option"><span>${esc(temp.dir)}</span>${btn('moreFunds','Все фонды категории','under')}</div>`:'';
+ display('funds','Выбрать фонд','Heart',state+'<div class="results" id="results"></div>',cancel()+ok('fund-ok'),search);
+ filterFunds();if(restore&&temp.pos)$('#results').scrollTop=temp.pos;
+}
+function filterFunds(){
+ const q=norm(temp.q);let opts=funds.filter(f=>(temp.cat===all||temp.cat===f.cat)&&(!temp.dir||f.dirs.includes(temp.dir))&&(!q||norm(f.name+' '+(f.city||'')).includes(q)));
+ $('#results').innerHTML=opts.length?opts.map(f=>`<div class="rowitem">${btn('fund:'+f.id,fundLogo(f)+`<span class="grow"><strong>${esc(f.name)}</strong><span class="sub">${esc(f.desc)}</span></span>`+(temp.selected===f.id?tick:''),'item'+(temp.selected===f.id?' chosen':''),'aria-label="'+esc(f.name)+'" aria-pressed="'+(temp.selected===f.id)+'"')}${btn('info:'+f.id,icon('Info',18),'details','aria-label="Подробнее о фонде '+esc(f.name)+'"')}</div>`).join(''):
+ `<div class="empty"><strong>${q?'Ничего не нашли':'В макете нет фондов с такой целью'}</strong><p class="sub">${q?'Проверьте название или попробуйте другой запрос.':'Можно продолжить с выбранным направлением.'}</p>${q?btn('clear','Очистить поиск','under'):btn('close','Вернуться к выбору','under')}</div>`;
+}
+function infoFund(id){
+ const f=funds[id],fromList=panel==='funds';if(fromList)temp.pos=$('#results').scrollTop;
+ display('profile','О фонде','Info',`<div class="fprofile">${fundLogo(f)}<div><h3>${esc(f.name)}</h3><span class="sub">${esc(f.city||f.cat)}</span></div></div><p>${esc(f.about||f.desc)}</p>
+ <h3 class="part">Направления в макете</h3><div class="detail-list">${f.dirs.map(d=>`<span>${d}</span>`).join('')}</div>
+ ${notice('Для исследования использованы примеры направлений. Условия настоящих сборов могут отличаться.')}`,
+ fromList?back('list-back')+ok('chooseInfo:'+id,'Выбрать фонд'):btn('close','Закрыть','btn sm ghost')+ok('funds','Изменить фонд'));
+}
+function setFund(id,force=false){
+ if(id===null)return closePopup();
+ const f=funds[id],mismatch=st.dir&&!f.dirs.includes(st.dir);
+ if(mismatch&&!force)return confirmChange('У этого фонда другая цель','В макете фонд «'+f.name+'» нельзя выбрать вместе с направлением «'+st.dir+'». Убрать направление и поддержать фонд в целом?','forceFund:'+id);
+ apply({cat:f.cat,dir:mismatch?'':st.dir,fid:id});
+}
+function openTopics(){
+ if(st.cat===all)return categoryDialog('topics');
+ const f=ctf();temp={selected:st.dir};
+ let options=(f?f.dirs:cat()[3]).map(d=>{
+ const i=cat()[3].indexOf(d),sub=st.cat===pets&&i>=1&&i<=5,ic=st.cat!==pets?cat()[2]:['Cat','','','','','','Dog','Bird','Fish','Settings2','TreePine'][i];
+ return btn('topic:'+i,(sub?'':icon(ic))+d+tick,'item'+(sub?' subitem':'')+(st.dir===d?' chosen':''),'aria-pressed="'+(st.dir===d)+'"');
+ }).join('');
+ const title=f?`<div class="secondary-option"><b>${esc(f.name)}</b>${btn('no-topic','Фонд в целом','under')}</div>`:`<div class="secondary-option"><b>${esc(st.cat)}</b>${btn('no-topic','Вся категория','under')}</div>`;
+ display('topics','Уточнить направление','Target',title+'<div class="stack">'+options+'</div>',cancel()+ok('topic-ok','Выбрать'));
+}
+
+
+function showDistribution(){
+ display('explain','Как распределяются деньги','HandHeart',`<p>Фонды выбранного направления получают пожертвования по очереди. Каждый перевод целиком получает 1 фонд. Суммы переводов могут отличаться, поэтому деньги не делятся поровну.</p><p>Если вы выберете конкретный фонд, все переводы пойдут ему.</p>${notice('В учебном списке показана только часть организаций. Реальных переводов в макете нет.')}`,btn('close','Понятно','btn sm ghost')+ok('funds','Посмотреть фонды'))
+}
+function quiz(){
+ const qs=[['Помочь животным','Корм, лечение или поиск дома','Cat'],['Поддержать детей и семьи','Забота, учёба и наставничество','Baby'],['Позаботиться о людях','Здоровье, уход и помощь в трудной ситуации','HeartHandshake'],['Защитить природу','Леса, водоёмы и редкие виды','TreePine'],['Сделать жизнь вокруг лучше','Волонтёрство и общественные инициативы','Building2'],['Помочь всем сразу','Доверить распределение платформе','HandHeart']];
+ display('quiz','Что вам ближе?','HandHeart','<div class="stack">'+qs.map(([n,d,ic],i)=>btn('interest:'+i,icon(ic,20)+`<span class="grow">${n}<span class="sub">${d}</span></span>`+icon('ChevronRight',16),'item')).join('')+'</div>',cancel())
+}
+function interest(i){
+ const data=[
+ [[8,1,'Обеспечить едой и уходом'],[8,2,'Помочь с лечением'],[8,3,'Найти новый дом'],[8,7,'Спасти диких животных'],[8,-1,'Помочь животным в целом']],
+ [[0,0,'Поддержать детей без попечения родителей'],[0,1,'Помочь семье в трудной ситуации'],[1,0,'Поддержать подростков'],[0,-1,'Помочь детям в целом']],
+ [[3,-1,'Помочь пожилым'],[5,-1,'Поддержать тяжелобольных'],[4,-1,'Помочь нуждающимся'],[6,-1,'Поддержать людей с инвалидностью'],[7,-1,'Помочь пострадавшим'],[2,-1,'Поддержать взрослых']],
+ [[9,0,'Сохранить леса'],[9,1,'Защитить водоёмы'],[9,2,'Сохранить редкие виды'],[9,-1,'Помочь природе в целом']],
+ [[10,2,'Поддержать волонтёрство'],[10,-1,'Поддержать общественные инициативы']],
+ [[11,-1,'Продолжить с категорией «Всем сразу»']]
+ ][i];
+ display('quiz','Какую помощь вы бы выбрали?','HeartHandshake','<div class="stack">'+data.map(([c,d,n])=>btn('suggest:'+c+':'+d,icon(cats[c][2])+n+icon('ChevronRight',16),'item')).join('')+'</div>',back('quiz'))
+}
+function suggested(i,d){
+ const name=cats[i][0],dir=cats[i][3][d]||'';
+ display('suggest','Подходящее направление','Target',`<div class="summary" style="margin-top:0"><b>${name}${dir?' · '+dir:''}</b></div><p class="part">Можно продолжить с этим выбором или указать конкретный фонд.${st.fid!==null||st.dir?' При подтверждении прежний выбор будет заменён.':''}</p>`,back('quiz')+ok('accept:'+i+':'+d,'Подтвердить'));
+}
+function demo(){
+ display('demo','Учебный прототип','Info',`<p>Это интерактивный макет для исследования. Он не создаёт сборы и не принимает платежи. Введённые данные остаются на этой странице до её перезагрузки.</p><p>Используйте только тестовые данные. Названия фондов и направления в макете приведены для примера.</p><div class="transcript part"><div><span>Имя и почта</span>Алекс · test@example.org</div><div><span>Название</span>День рождения друга</div><div><span>Описание</span>${test.story}</div></div>`,btn('reset','Сбросить макет','btn sm ghost')+ok('close','Понятно'))
+}
+function finish(){
+ const f=ctf();
+ const lines=[['Повод',occLabel()],['Категория',st.cat],['Фонд',f?f.name:'По очереди в рамках направления'],['Направление',st.dir||'Без уточнения'],['Цель сбора',euro(st.goal)],['Доступ',st.private?'По ссылке':'Открытый']];
+ display('finish','Черновик готов','CircleCheck',`<p>Это конец учебного сценария. Сбор не опубликован. Деньги и данные формы никуда не отправлены.</p><div class="sum-list part">${lines.map(([k,v])=>`<div class="row between"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`,btn('close','Вернуться к форме','btn sm ghost')+ok('restart','Начать заново'));
+}
+function invalid(el,txt){
+ el.setAttribute('aria-invalid','true');let err=document.createElement('span');err.className='error';err.setAttribute('role','alert');err.textContent=txt;
+ (el.closest('.field')||el.parentElement).append(err);el.focus();el.scrollIntoView({block:'center'});return false
+}
+function validate(){
+ document.querySelectorAll('.error').forEach(e=>e.remove());document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+ for(const el of root.querySelectorAll('input:not(:disabled)')){
+ if(el.required&&!el.value.trim())return invalid(el,'Заполните это поле');
+ if(!el.checkValidity())return invalid(el,el.type==='email'?'Проверьте адрес электронной почты':'Проверьте значение');
+ }
+ if(st.step===5&&!st.story.trim())return invalid($('#story'),'Добавьте описание события');
+ if(st.step===6&&+st.recommended<+st.minimum)return invalid($('[data-bind="recommended"]'),'Сумма должна быть не меньше минимальной');
+ return true;
+}
+function go(n,remember=true){
+ closePopup();st.step=n;
+ if(remember){try{history.pushState({donateStep:n},'',location.href)}catch(e){}}
+ render(true)
+}
+function restart(draft){for(const k of ['cover','insert','photo'])if(st[k])URL.revokeObjectURL(st[k]);st=defaults(draft);group=0;expanded=false;go(st.step,false);try{history.replaceState({donateStep:st.step},'',location.href)}catch(e){}}
+function refreshPreview(){let p=$('aside');if(p)p.innerHTML=preview()}
+document.addEventListener('input',e=>{
+ let t=e.target,key=t.dataset.bind;
+ if(t.id==='fundquery'){temp.q=t.value;filterFunds();$('#results').scrollTop=0;return}
+ if(t.id==='story'){st.story=t.innerText;st.storyHTML=t.innerHTML;refreshPreview()}
+ if(!key||t.type==='checkbox')return;
+ st[key]=t.value;t.removeAttribute('aria-invalid');t.closest('.field')?.querySelector('.error')?.remove();
+ if(['name','surname','org','city','date','title','action','minimum','goal'].includes(key))refreshPreview()
+});
+document.addEventListener('change',e=>{
+ const t=e.target,k=t.dataset.bind;
+ if(t.type==='checkbox'&&k){st[k]=t.checked;render();return}
+ if(t.type==='file'){
+ const k=t.id.slice(5),f=t.files[0];if(!f)return;
+ if(!['image/jpeg','image/webp','image/png'].includes(f.type)||f.size>(k==='photo'?1:3)*1024*1024){toast('Выберите JPG, PNG или WebP подходящего размера');t.value='';return}
+ if(st[k])URL.revokeObjectURL(st[k]);st[k]=URL.createObjectURL(f);render();
+ }
+});
+document.addEventListener('drop',e=>e.preventDefault());
+document.addEventListener('paste',e=>{if(e.target.id==='story'){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-a^="format:"]'))e.preventDefault()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menu){const b=$('.picker[aria-expanded=true]');closeMenu();b?.focus()}
+ if(menu&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+ const list=[...document.querySelectorAll('.menu .option')],i=list.indexOf(document.activeElement);
+ e.preventDefault();list[e.key==='Home'?0:e.key==='End'?list.length-1:e.key==='ArrowDown'?(i+1)%list.length:i<=0?list.length-1:i-1].focus();
+ }
+ if(e.key==='Enter'&&e.target.id==='fundquery'){const opts=document.querySelectorAll('#results .item');if(opts.length===1)opts[0].click()}
+});
+modal.addEventListener('cancel',e=>{e.preventDefault();closePopup()});
+document.addEventListener('click',e=>{
+ if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom||e.clientY<r.top)closePopup();return}
+ const el=e.target.closest('button[data-a]');
+ if(!el){if(!e.target.closest('.menu'))closeMenu();return}
+ const [a,v,w]=el.dataset.a.split(':'),id=Number(v);
+ if(a!=='menu')closeMenu();
+ switch(a){
+ case 'menu':dropdown(v,el);break;
+ case 'prev':go(Math.max(0,st.step-1));break;
+ case 'next':if(validate()){if(st.step===6)finish();else go(st.step===0?3:st.step+1)}break;
+ case 'home':go(0);break;
+ case 'demo':demo();break;
+ case 'reset':display('confirm','Начать заново?','RotateCcw','<p>Текущий черновик будет очищен. Вы вернётесь к началу этого сценария.</p>',cancel()+ok('restart','Начать заново'));break;
+ case 'restart':restart(interview);break;
+ case 'close':closePopup();break;
+ case 'group':group=id;expanded=false;render();break;
+ case 'more':expanded=!expanded;render();break;
+ case 'occ':case 'tile':st.occ=occAll[id];render(a==='tile');if(st.occ==='Свой повод')$('#custom')?.focus();break;
+ case 'category':category(id);break;
+ case 'forceCat':category(id,true);break;
+ case 'categories':categoryDialog();break;
+ case 'role':st.role=id;render();break;
+ case 'topics':openTopics();break;
+ case 'topic':temp.selected=cat()[3][id];modal.querySelectorAll('.stack .item').forEach(b=>{b.classList.toggle('chosen',b===el);b.setAttribute('aria-pressed',String(b===el))});break;
+ case 'topic-ok':apply({dir:temp.selected});break;
+ case 'no-topic':apply({dir:''});break;
+ case 'no-fund':apply({fid:null});break;
+ case 'general':apply({dir:'',fid:null});break;
+ case 'direct':fundsOpen(true);break;
+ case 'funds':fundsOpen();break;
+ case 'moreFunds':temp.dir='';temp.pos=0;fundsOpen(false,true);break;
+ case 'clear':temp.q='';$('#fundquery').value='';filterFunds();$('#fundquery').focus();break;
+ case 'fund':temp.selected=id;modal.querySelectorAll('.rowitem .item').forEach(b=>{b.classList.toggle('chosen',b===el);b.setAttribute('aria-pressed',String(b===el));b.querySelector('.tick')?.remove()});el.insertAdjacentHTML('beforeend',tick);break;
+ case 'fund-ok':setFund(temp.selected);break;
+ case 'forceFund':setFund(id,true);break;
+ case 'info':infoFund(id);break;
+ case 'list-back':fundsOpen(false,true);break;
+ case 'chooseInfo':setFund(id);break;
+ case 'distribution':showDistribution();break;
+ case 'quiz':quiz();break;
+ case 'interest':interest(id);break;
+ case 'suggest':suggested(id,+w);break;
+ case 'accept':apply({cat:cats[id][0],dir:cats[id][3][+w]||'',fid:null});break;
+ case 'fill':for(const [k,val] of Object.entries(test))if(!st[k].trim())st[k]=val;if(st.role&&!st.org)st.org=st.role===1?'Друзья':'Команда помощи';render();toast('Тестовые данные заполнены');break;
+ case 'upload':$('#file-'+v).click();break;
+ case 'remove':URL.revokeObjectURL(st[v]);st[v]='';render();break;
+ case 'enlarge':display('image','Просмотр изображения','Image',v==='photo'?'<div class="big-photo">'+avatar()+'</div>':v==='cover'?cover(false):'<div class="cover">'+img(st.insert)+'</div>');break;
+ case 'format':$('#story').focus();document.execCommand(v,false,null);break;
+ }
+});
+try{history.replaceState({donateStep:st.step},'',location.href)}catch(e){}
+window.addEventListener('popstate',e=>{if(typeof e.state?.donateStep==='number')go(e.state.donateStep,false)});
+render(true);
+
+</script>
+</body></html>
