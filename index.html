@@ -206,7 +206,8 @@ const test={name:'Алекс',email:'test@example.org',title:'День рожд�
 const params=new URLSearchParams(location.search);
 const directStep=['2','3'].includes(params.get('step'));
 const interview=directStep||params.get('interview')==='1'||location.hash==='#interview';
-function defaults(draft=false){return {step:draft&&directStep?2:0,occ:draft?birthday:just,cat:draft?pets:all,pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(draft?test:{})}}
+// В обеих формах участник сам выбирает повод и получателя. Готовые данные — только для ссылок на отдельный шаг.
+function defaults(draft=false){const preset=draft&&directStep;return {step:preset?2:0,occ:preset?birthday:just,cat:preset?pets:all,pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(preset?test:{})}}
 let st=defaults(interview),group=0,expanded=false,menu='',focusOrigin=null,panel='',temp={},timer;
 const ctf=()=>funds[st.fid], cat=()=>catBy(st.cat);
 const occLabel=()=>st.occ==='Свой повод'?(st.custom||'Свой повод'):st.occ;
@@ -281,7 +282,7 @@ function author(){
  return ` <div class="box"><h2>${icon('UsersRound',24)}Кто создает сбор</h2><p class="desc">Сбор может создать человек, группа людей или организация. Выберите вариант, который подходит для вашего события. Анонимные события не вызывают доверия.</p>
  <div class="role">${picker('role','',roles[r])}<p>${r?'создаёт':'создаю'} сбор в поддержку: <b>${esc(selection())}</b> по случаю: <b>${esc(occLabel())}</b></p></div>
  <div class="fields part">${field('name','Ваше имя','Введите ваше имя','text','UserRound',true)}${field('surname','Ваша фамилия','Введите вашу фамилию','text','UserRound')}${field('email','Ваш email','Введите ваш email','email','AtSign',true)}${field('dob','Ваш день рождения','','date','CalendarDays',false,'max="'+new Date().toISOString().slice(0,10)+'"')}${r?`<div class="full">${field('org',r===1?'Название группы':'Название организации','Введите название','text','UsersRound',true)}</div>`:''}</div>
- <div class="sub demo">Только тестовые данные. ${btn('fill','Заполнить примером','under')}</div></div>`
+ <div class="sub demo">Только тестовые данные. ${interview?'':btn('fill','Заполнить примером','under')}</div></div>`
 }
 function uploader(id,title,info){
  let prev=id==='photo'?avatar():id==='cover'?cover(false):st.insert?`<div class="cover">${img(st.insert)}</div>`:'';
@@ -398,7 +399,7 @@ function setFund(id){
  if(id===null)return closePopup();
  const f=funds[id];
  const keepPair=st.pair&&temp.cat!==all&&hasCat(f.cat);
- apply({cat:keepPair?st.cat:f.cat,pair:keepPair?st.pair:'',dir:'',fid:id});
+ apply({cat:st.step===0?all:keepPair?st.cat:f.cat,pair:keepPair?st.pair:'',dir:'',fid:id});
 }
 function openTopics(){
  if(!st.cat||st.cat===all){
@@ -505,7 +506,7 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'menu':dropdown(v,el);break;
  case 'prev':go(Math.max(0,st.step-1));break;
- case 'next':if(validate()){if(st.step===6)finish();else go(st.step===0?2:st.step+1)}break;
+ case 'next':if(validate()){if(st.step===6)finish();else go(st.step===0?(ctf()?3:2):st.step+1)}break;
  case 'home':go(0);break;
  case 'demo':demo();break;
  case 'reset':display('confirm','Начать заново?','RotateCcw','<p>Текущий черновик будет очищен. Вы вернётесь к началу этого сценария.</p>',cancel()+ok('restart','Начать заново'));break;
