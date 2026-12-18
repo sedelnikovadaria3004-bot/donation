@@ -42,6 +42,11 @@ footer{padding:44px 0 48px;background:var(--soft);position:relative}footer .wrap
 .results .item{min-width:0}.results .grow{min-width:0;overflow-wrap:anywhere}
 @media(max-width:740px){.pick-links{gap:4px 14px}.pick-links button{min-height:34px}.summary{gap:8px}.catgrid button{font-size:clamp(12px,3.55vw,14px)}.pick-head h3{font-size:16px}}
 @media(max-width:360px){.catgrid button{gap:4px;font-size:12px;padding:8px 4px;letter-spacing:-.2px}.catgrid button .i{width:13px}}
+dialog .catgrid{grid-template-columns:1fr;grid-template-rows:auto;grid-auto-flow:row;margin:0}
+.stack .item,.catgrid button{min-width:0;overflow-wrap:anywhere}
+.stack .item .grow{min-width:0;flex:1}
+.summary .selected-line, .summary .break, .role p, #preview-for{overflow-wrap:anywhere;max-width:100%}
+button:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -186,13 +191,14 @@ const extra=[
 [1,'Старшие Братья Старшие Сёстры','Индивидуальное наставничество для подростков.'],
 [2,'Живой','Поддержка взрослых, которым необходимо лечение.'],
 [3,'Старость в радость','Помощь пожилым людям дома и в учреждениях.'],
+[4,'БФ Феодора Болгарского','БФ Феодора Болгарского, Ивантеевка.','Ивантеевка'],
 [4,'Ночлежка','Помощь людям без дома.'],
 [5,'Вера','Поддержка хосписов и паллиативной помощи.'],
 [6,'Перспектива','Поддержка людей с инвалидностью и развитие доступной среды.'],
 [7,'ЛизаАлерт','Поиск пропавших людей.'],
 [9,'Заповедное посольство','Поддержка особо охраняемых природных территорий.'],
 [10,'Друзья','Развитие благотворительности и профессионального волонтёрства.']];
-extra.forEach(([i,name,desc])=>funds.push({id:funds.length,cat:cats[i][0],name,desc,ic:cats[i][2]}));
+extra.forEach(([i,name,desc,city])=>funds.push({id:funds.length,cat:cats[i][0],name,desc,city,ic:cats[i][2]}));
 const roles=['Я','Группа людей','Организация'];
 const headings=['Каждый повод может стать событием','Каждый повод может стать событием','Определите, кого будете поддерживать','Немного данных об авторе события','Что, где и когда вы планируете организовать','Вдохновляйте своей историей, не жалея слов','Финальный шаг для создания вашего события'];
 const test={name:'Алекс',email:'test@example.org',title:'День рождения друга',story:'В честь дня рождения друга мы хотим вместе помочь животным.'};
@@ -301,7 +307,7 @@ const note=[
  ['FileText','Подробное описание','Расскажите, почему вы выбрали эту цель и как друзья могут помочь.'],
  ['Settings2','Параметры сбора','Проверьте выбранное направление, фонд и сумму перед завершением.']];
 function preview(){
- const name=(st.role?st.org:[st.name,st.surname].filter(Boolean).join(' '))||(st.role?roles[st.role]:'Ваше имя'),n=note[st.step];
+ const name=(st.role?st.org:[st.name,st.surname].filter(Boolean).join(' '))||(st.role?roles[st.role]:'Ваше имя'),n=st.step===2&&ctf()?['Info','Помогайте многим','На платформе нельзя открывать сбор денег на свои собственные нужды. Все средства перечисляются в пользу '+esc(ctf().name)+'.']:note[st.step];
  return `<h3>${st.step===5?'Описание события':'Превью события'}</h3><article class="preview">${cover()}<div class="pbody"><div class="by break">${avatar()}${esc(name)}</div><h3>${esc(st.title||'Название события')}</h3>
  ${st.step===5?`<p class="story">${esc(st.story)}</p>${st.insert?`<div class="cover">${img(st.insert)}</div>`:''}`:''}
  <p class="place">${st.online?icon('Wifi',14)+'Онлайн':icon('MapPin',14)+esc(st.city||'Город проведения')} ${!st.noDate&&st.date?' · '+esc(st.date.split('-').reverse().join('.')):''}</p>
@@ -313,7 +319,7 @@ function render(toTop=false){
  closeMenu();header();document.querySelector('.footmark').innerHTML=logo();
  const s=st.step;
  root.innerHTML=`<div class="wrap">${!s?landing():progress()+`<div class="layout"><div class="left">${[null,occasion,helpStep,author,eventInfo,story,settings][s]()}<div class="actions">${btn('prev',icon('ArrowLeft',20)+'Назад','btn ghost')}${btn('next',(s===6?'Создать событие':'Дальше')+icon('ArrowRight',20),'btn red')}</div></div><aside>${preview()}</aside></div>`}</div>`;
- if(s===2&&!st.cat)root.querySelector('[data-a=next]').disabled=true;
+ if((s===2||s===0)&&!st.cat)root.querySelector('[data-a=next]').disabled=true;
  if(toTop)window.scrollTo(0,0);
 }
 
@@ -349,8 +355,20 @@ const cancel=()=>btn('close','Отменить','btn sm ghost');
 function category(i){
  const choosingTopic=panel==='categories',name=cats[i][0];
  let primary=name,pair='';
- if(st.step===2&&!choosingTopic){
-  if(hasCat(name))primary='';
+ if(choosingTopic){
+  const age=i<4?(temp.age===name?'':name):temp.age;
+  const situation=i>=4&&i<8?(temp.situation===name?'':name):temp.situation;
+  const solo=i>=8&&temp.solo!==name?name:'';
+  temp={age:solo?'':age,situation:solo?'':situation,solo};
+  modal.querySelectorAll('.catgrid button').forEach((el,k)=>{
+   const on=Object.values(temp).includes(cats[k][0]);
+   el.classList.toggle('chosen',on);el.setAttribute('aria-pressed',String(on));
+  });
+  modal.querySelector('[data-a="category-ok"]').disabled=!Object.values(temp).some(Boolean);
+  return;
+ }
+ if(st.step===2){
+  if(hasCat(name))primary=name===st.cat?st.pair:st.cat;
   else if(i<8){
    const age=i<4?name:ages.includes(st.cat)?st.cat:'';
    const situation=i>=4?name:st.pair||(situations.includes(st.cat)?st.cat:'');
@@ -359,7 +377,6 @@ function category(i){
   }
  }
  apply({cat:primary,pair,dir:'',fid:null});
- if(choosingTopic&&st.cat!==all)openTopics();
 }
 function fundsOpen(direct=false){
  temp={selected:st.fid,q:'',cat:direct?all:categoryTitle()};
@@ -385,7 +402,11 @@ function setFund(id){
 }
 function openTopics(){
  if(!st.cat||st.cat===all){
-  display('categories','Выберите направление помощи','HandHeart',categoryGrid(),cancel());return
+  temp={age:'',situation:'',solo:''};
+  display('categories','Уточнить направление','Target',categoryGrid(),cancel()+ok('category-ok'));
+  modal.querySelector('.catgrid button:last-child').remove();
+  modal.querySelector('[data-a="category-ok"]').disabled=true;
+  return
  }
  // Keep a full path so repeated labels such as Переселенцы are unambiguous.
  const rows=[];
@@ -399,7 +420,7 @@ function openTopics(){
  temp={rows,selected:rows.findIndex(r=>r.title===st.dir)};
  const options=rows.map(({name,ic,parent},i)=>{
   const sub=parent>=0;
-  return btn('topic:'+i,(sub?'':icon(ic))+esc(name)+tick,'item'+(sub?' subitem':''),'aria-pressed="false"');
+  return btn('topic:'+i,(sub?'':icon(ic))+'<span class="grow break">'+esc(name)+'</span>'+tick,'item'+(sub?' subitem':''),'aria-pressed="false"');
  }).join('');
  display('topics','Уточнить направление','Target','<div class="stack">'+options+'</div>',cancel()+ok('topic-ok','Выбрать'));
  selectTopic(temp.selected);
@@ -428,7 +449,7 @@ function invalid(el,txt){
  (el.closest('.field')||el.parentElement).append(err);el.focus();el.scrollIntoView({block:'center'});return false
 }
 function validate(){
- if(st.step===2&&!st.cat)return false;
+ if((st.step===2||st.step===0)&&!st.cat)return false;
  document.querySelectorAll('.error').forEach(e=>e.remove());document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
  for(const el of root.querySelectorAll('input:not(:disabled)')){
  if(el.required&&!el.value.trim())return invalid(el,'Заполните это поле');
@@ -496,8 +517,9 @@ document.addEventListener('click',e=>{
  case 'category':category(id);break;
  case 'role':st.role=id;render();break;
  case 'topics':openTopics();break;
- case 'topic':selectTopic(id);break;
- case 'topic-ok':if(temp.selected>=0)apply({dir:temp.rows[temp.selected].title,fid:null});else closePopup();break;
+ case 'category-ok':apply({cat:temp.age||temp.situation||temp.solo,pair:temp.age?temp.situation:'',dir:'',fid:null});break;
+ case 'topic':selectTopic(temp.selected===id?temp.rows[id].parent:temp.rows[temp.selected]?.parent===id?-1:id);break;
+ case 'topic-ok':if(temp.selected>=0||st.dir)apply({dir:temp.rows[temp.selected]?.title||'',fid:null});else closePopup();break;
  case 'direct':fundsOpen(true);break;
  case 'funds':fundsOpen();break;
  case 'clear':temp.q='';$('#fundquery').value='';filterFunds();$('#fundquery').focus();break;
