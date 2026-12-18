@@ -115,20 +115,56 @@ const occasions=[
 ['Свой повод','Pencil',['Свой повод']]];
 const occAll=occasions.flatMap(x=>x[2]);
 const cats=[
-['Дети','Детям','Baby',['Помощь детям-сиротам','Поддержка семей','Образование','Лечение детей']],
-['Подростки','Подросткам','PersonStanding',['Наставничество','Образование','Спорт']],
-['Взрослые','Взрослым','UserRound',['Сложная жизненная ситуация','Восстановление здоровья','Поиск работы']],
-['Пожилые','Пожилым','HeartHandshake',['Помощь на дому','Уход','Общение']],
-['Нуждающиеся','Нуждающимся','ShieldAlert',['Продуктовая помощь','Одежда','Помощь бездомным людям']],
-['Тяжелобольные','Тяжелобольным','Stethoscope',['Лечение','Реабилитация','Паллиативная помощь']],
-['С инвалидностью','С инвалидностью','Accessibility',['Инклюзия','Доступная среда','Реабилитация']],
-['Пострадавшие','Пострадавшим','Siren',['Экстренная помощь','Стихийные бедствия','Поиск пропавших']],
+['Дети','Детям','Baby'],
+['Подростки','Подросткам','PersonStanding'],
+['Взрослые','Взрослым','UserRound'],
+['Пожилые','Пожилым','HeartHandshake'],
+['Нуждающиеся','Нуждающимся','ShieldAlert'],
+['Тяжелобольные','Тяжелобольным','Stethoscope'],
+['С инвалидностью','С инвалидностью','Accessibility'],
+['Пострадавшие','Пострадавшим','Siren'],
 [pets,'Животным','Cat',['Бездомные животные','Кормление и уход','Лечение и стерилизация','Пристройство животных','Приюты для собак','Приюты для кошек','Домашние животные','Дикие животные','Редкие виды','Ликвидация аварий','Природные катаклизмы']],
-['Природа','Природе','TreePine',['Сохранение лесов','Защита водоёмов','Редкие виды']],
-['Общество','Обществу','Building2',['Забота о городе','Культура','Волонтёрство']],
+['Природа','Природе','TreePine'],
+['Общество','Обществу','Building2'],
 [all,all,'HandHeart',[]]];
 const catBy=n=>cats.find(c=>c[0]===n)||cats[11];
 const petThemes=cats[8][3];
+// The first column is age, the second is a situation. One from each
+// column may be combined. Standalone causes occupy the third column.
+const ages=cats.slice(0,4).map(c=>c[0]);
+const situations=cats.slice(4,8).map(c=>c[0]);
+const needs=[
+ ['Нуждающиеся семьи с детьми','Малообеспеченные','Многодетные семьи','Приёмные семьи','Кризисные семьи','Переселенцы'],
+ ['Нуждающиеся семьи с подростками','Малообеспеченные','Молодые родители','Многодетные семьи','Кризисные семьи','Переселенцы'],
+ ['Люди в тяжёлой жизненной ситуации','Бездомные','Люди с зависимостями','Малоимущие','Заключенные','Родители-одиночки','Многодетные семьи','Кризисные семьи','Переселенцы'],
+ ['Нуждающиеся пожилые люди','Одинокие','Престарелые','Бездомные','Малообеспеченные','Ветераны','Переселенцы']
+];
+const commonHealth=['Инфекционные','Респираторные','Аутоиммунные','Сердечно-сосудистые','Генетические'];
+const health=ages.map((a,i)=>[a+' с тяжёлыми заболеваниями',...commonHealth,i===3?'Ортопедические':'Иммунодефицит','Неврологические','Онкология',...(i===3?[]:['Редкие (орфанные)']),'Паллиатив']);
+const senses=['Нарушения зрения','Нарушения слуха и речи'];
+const disability=ages.map((a,i)=>[a+(i>1?' люди':'')+' с инвалидностью',...(i===3?['Маломобильные']:[]),...senses,
+ ...(i===3?['Когнитивные нарушения']:['Двигательные функции',...(i===2?['Когнитивные нарушения','Особенности развития']:['Особенности развития','Особенности внешности']),'Инклюзия','Реабилитация'])]);
+const emergencies=['с детьми','с подростками','со взрослыми','с пожилыми'].map((a,i)=>['Несчастные случаи '+a,'Травмы',i===3?'Жертвы обстоятельств':'Жертвы насилия','Пострадавшие в ЧС',['Пропавшие дети','Пропавшие подростки','Пропавшие без вести','Пропавшие без вести'][i]]);
+const bySituation=[needs,health,disability,emergencies];
+const care=[
+ ['Забота о детях','Дети-сироты','Мамы с детьми','Образование','Детское творчество','Детский спорт','Психологическая помощь'],
+ ['Забота о подростках','Дома-интернаты','Трудные подростки','С зависимостями','Образование','Трудоустройство','Творчество','Юношеский спорт','Психологическая помощь'],
+ ['Забота о взрослых','Здоровый образ жизни','Спорт','Просвещение','Образование','Трудоустройство','Юридическая помощь','Психологическая поддержка'],
+ ['Забота о пожилых','Долголетие','Физическое здоровье','Духовное просвещение','Образование','Трудоустройство','Юридическая помощь','Психологическая поддержка']
+];
+const nature=['Экология','Переработка отходов','Научные исследования'];
+const society=['Архитектура','Культура','Наука','Образование','Медицина','Благотворительность','Права человека','Чрезвычайные ситуации','Восстановление храмов','Развитие территорий','Социальные проекты','Развитие добровольчества и волонтерства','Борьба с коррупцией'];
+function groupsForSelection(){
+ const age=ages.indexOf(st.cat),s=situations.indexOf(st.pair||st.cat);
+ if(s>=0)return age<0?bySituation[s]:[bySituation[s][age]];
+ if(age>=0)return [care[age],needs[age],...(age===0?[['Новорожденные','Внутриутробное развитие','Врождённые патологии']]:[]),health[age],disability[age],emergencies[age]];
+ if(st.cat===pets)return [petThemes.slice(0,6),...petThemes.slice(6).map(t=>[t])];
+ return (st.cat==='Природа'?nature:society).map(t=>[t]);
+}
+const hasCat=n=>st.cat===n||st.pair===n;
+const categoryTitle=()=>st.cat+(st.pair?', '+st.pair.toLowerCase():'');
+const directionTitle=(label,parent)=>parent?parent+', '+label[0].toLowerCase()+label.slice(1):label;
+
 const profiles=[
 ['БФ «Маленькие друзья с большим сердцем»','Помощь бездомным животным, уход и поиск дома.','24467/5e63db0ecc296b7be5581d0a7b5cc102_261202.png','PawPrint'],
 ['Банк еды «Русь»','Собирает и передаёт корм приютам для животных.','20130/518f61983616397313d4c725a071446c_261216.png','HandHeart'],
@@ -164,12 +200,11 @@ const test={name:'Алекс',email:'test@example.org',title:'День рожд�
 const params=new URLSearchParams(location.search);
 const directStep=['2','3'].includes(params.get('step'));
 const interview=directStep||params.get('interview')==='1'||location.hash==='#interview';
-function defaults(draft=false){return {step:draft&&directStep?2:0,occ:draft?birthday:just,cat:draft?pets:all,dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(draft?test:{})}}
+function defaults(draft=false){return {step:draft&&directStep?2:0,occ:draft?birthday:just,cat:draft?pets:all,pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(draft?test:{})}}
 let st=defaults(interview),group=0,expanded=false,menu='',focusOrigin=null,panel='',temp={},timer;
 const ctf=()=>funds[st.fid], cat=()=>catBy(st.cat);
 const occLabel=()=>st.occ==='Свой повод'?(st.custom||'Свой повод'):st.occ;
-const selection=()=>ctf()?.name||st.dir||st.cat;
-const directionTitle=s=>petThemes.slice(1,6).includes(s)?'Бездомные животные, '+s.toLowerCase():s;
+const selection=()=>ctf()?.name||st.dir||categoryTitle();
 const euro=v=>Number(v||0).toLocaleString('ru-RU')+' ₽';
 const fundLogo=f=>`<span class="mini-logo">${icon(f.ic,24)}${img(f.pic)}</span>`;
 function occasionPic(n){
@@ -208,7 +243,7 @@ function landing(){
  return `<div class="landing"><div class="intro"><h1>Ваше доброе событие</h1><p>День рождения, праздник, челлендж, спортивное или другое мероприятие, которое можно посвятить благотворительности.</p>
  <div class="box quick">${picker('occ','Повод',occasionPic(st.occ)+`<span>${esc(occLabel())}</span>`)}
  ${st.occ==='Свой повод'?field('custom','Ваш повод','Например, встреча выпускников','text','',true):''}
- ${picker('cat','Кому помогаем',ctf()?fundLogo(ctf())+`<span>${esc(selection())}</span>`:icon(cat()[2],16)+`<span>${esc(st.dir||cat()[1])}</span>`)}
+ ${picker('cat','Кому помогаем',ctf()?fundLogo(ctf())+`<span>${esc(selection())}</span>`:icon(cat()[2],16)+`<span>${esc(st.dir||(st.pair?categoryTitle():st.cat?cat()[1]:'Выберите направление'))}</span>`)}
  ${ctf()?btn('funds','Изменить фонд','under link-pick'):''}
  ${btn('next','Создать событие'+icon('ArrowRight',20),'btn red block')}</div></div>
  <div class="how"><h2>Как это работает</h2>${points.map(([title,text],i)=>`<section>${ring([33.3,66.6,100][i],i+1)}<div><h3>${title}</h3><p>${text}</p></div></section>`).join('')}</div></div>
@@ -224,11 +259,12 @@ function occasion(){
 const mini=(a,ic,t)=>btn(a,icon(ic,16)+t,'under');
 function helpBlock(){
  const f=ctf();
- const selected=f?f.name:st.dir?directionTitle(st.dir):st.cat;
+ const selected=selection();
+ if(!st.cat)return `<div class="summary"><b>Вы выбрали:</b></div>`;
  const profile=f?btn('info:'+f.id,'О фонде','under profile-link'):'';
  return `<div class="summary"><div class="selected-line"><span class="break"><b>Вы выбрали:</b> ${esc(selected)}</span>${profile}</div><div class="pick-links">${mini('topics','Target','Уточнить направление')}${mini('funds','Heart','Выбрать фонд')}</div></div>`
 }
-function categoryGrid(){return `<div class="catgrid">${cats.map(([n,,ic],i)=>btn('category:'+i, icon(ic,19)+n+(st.cat===n?tick:''),st.cat===n?'chosen':'','aria-pressed="'+(st.cat===n)+'"')).join('')}</div>`}
+function categoryGrid(){return `<div class="catgrid">${cats.map(([n,,ic],i)=>btn('category:'+i, icon(ic,19)+n+(hasCat(n)?tick:''),hasCat(n)?'chosen':'','aria-pressed="'+hasCat(n)+'"')).join('')}</div>`}
 function helpStep(){
  return `<div class="box"><h2>${icon('HandHeart',24)}Кому поможет ваше событие</h2>
  <p class="desc">В адрес какого благотворительного проекта вы посвящаете своё событие. Можете выбрать по своему усмотрению определённый фонд или направление помощи.</p>
@@ -269,7 +305,7 @@ function preview(){
  return `<h3>${st.step===5?'Описание события':'Превью события'}</h3><article class="preview">${cover()}<div class="pbody"><div class="by break">${avatar()}${esc(name)}</div><h3>${esc(st.title||'Название события')}</h3>
  ${st.step===5?`<p class="story">${esc(st.story)}</p>${st.insert?`<div class="cover">${img(st.insert)}</div>`:''}`:''}
  <p class="place">${st.online?icon('Wifi',14)+'Онлайн':icon('MapPin',14)+esc(st.city||'Город проведения')} ${!st.noDate&&st.date?' · '+esc(st.date.split('-').reverse().join('.')):''}</p>
- <p>Помогаем: <span id="preview-for">${esc(ctf()?.name||st.cat)}</span></p>
+ ${st.cat?`<p>Помогаем: <span id="preview-for">${esc(ctf()?.name||(st.cat==='С инвалидностью'?'Людям с инвалидностью':categoryTitle()))}</span></p>`:''}
  ${st.step===6?`<div class="money"><div class="row between"><b>Цель сбора</b><strong>${euro(st.goal)}</strong></div><div class="meter"></div>${st.private?`<p>${icon('LockKeyhole',16)} По ссылке</p>`:''}<p class="muted">${esc(st.action)} · от ${euro(st.minimum)}</p></div>`:''}</div></article>
  <section class="side-note"><h3>${icon(n[0],16)}${n[1]}</h3><p>${n[2]}</p></section>`
 }
@@ -277,6 +313,7 @@ function render(toTop=false){
  closeMenu();header();document.querySelector('.footmark').innerHTML=logo();
  const s=st.step;
  root.innerHTML=`<div class="wrap">${!s?landing():progress()+`<div class="layout"><div class="left">${[null,occasion,helpStep,author,eventInfo,story,settings][s]()}<div class="actions">${btn('prev',icon('ArrowLeft',20)+'Назад','btn ghost')}${btn('next',(s===6?'Создать событие':'Дальше')+icon('ArrowRight',20),'btn red')}</div></div><aside>${preview()}</aside></div>`}</div>`;
+ if(s===2&&!st.cat)root.querySelector('[data-a=next]').disabled=true;
  if(toTop)window.scrollTo(0,0);
 }
 
@@ -310,19 +347,29 @@ const ok=(a,label='Готово')=>btn(a,label,'btn sm red');
 const cancel=()=>btn('close','Отменить','btn sm ghost');
 
 function category(i){
- const choosingTopic=panel==='categories';
- apply({cat:cats[i][0],dir:'',fid:null});
+ const choosingTopic=panel==='categories',name=cats[i][0];
+ let primary=name,pair='';
+ if(st.step===2&&!choosingTopic){
+  if(hasCat(name))primary='';
+  else if(i<8){
+   const age=i<4?name:ages.includes(st.cat)?st.cat:'';
+   const situation=i>=4?name:st.pair||(situations.includes(st.cat)?st.cat:'');
+   primary=age||situation;
+   if(age)pair=situation;
+  }
+ }
+ apply({cat:primary,pair,dir:'',fid:null});
  if(choosingTopic&&st.cat!==all)openTopics();
 }
 function fundsOpen(direct=false){
- temp={selected:st.fid,q:'',cat:direct?all:st.cat};
+ temp={selected:st.fid,q:'',cat:direct?all:categoryTitle()};
  const search=`<div class="search"><input autocomplete="off" type="search" aria-label="Поиск фонда" placeholder="${temp.cat===all?'Поиск по названию фонда':'Поиск среди фондов категории «'+esc(temp.cat)+'»'}" id="fundquery">${btn('clear',icon('X',16),'','aria-label="Очистить поиск"')}</div>`;
  display('funds','Выбрать фонд','Heart','<div class="results" id="results"></div>',cancel()+ok('fund-ok'),search);
  filterFunds();
 }
 function filterFunds(){
  const q=norm(temp.q);
- const opts=funds.filter(f=>(temp.cat===all||temp.cat===f.cat)&&(!q||norm(f.name+' '+(f.city||'')).includes(q)));
+ const opts=funds.filter(f=>(temp.cat===all||hasCat(f.cat))&&(!q||norm(f.name+' '+(f.city||'')).includes(q)));
  $('#results').innerHTML=opts.length?opts.map(f=>btn('fund:'+f.id,fundLogo(f)+'<span class="grow">'+esc(f.name)+'</span>'+tick,'item'+(temp.selected===f.id?' chosen':''),'aria-pressed="'+(temp.selected===f.id)+'"')).join(''):
  `<div class="empty"><strong>Ничего не нашли</strong><p class="sub">Проверьте название или попробуйте другой запрос.</p>${btn('clear','Очистить поиск','under')}</div>`;
 }
@@ -333,18 +380,37 @@ function infoFund(id){
 function setFund(id){
  if(id===null)return closePopup();
  const f=funds[id];
- apply({cat:f.cat,dir:'',fid:id});
+ const keepPair=st.pair&&temp.cat!==all&&hasCat(f.cat);
+ apply({cat:keepPair?st.cat:f.cat,pair:keepPair?st.pair:'',dir:'',fid:id});
 }
 function openTopics(){
- if(st.cat===all){
+ if(!st.cat||st.cat===all){
   display('categories','Выберите направление помощи','HandHeart',categoryGrid(),cancel());return
  }
- temp={selected:st.dir};
- const options=cat()[3].map((d,i)=>{
- const sub=st.cat===pets&&i>=1&&i<=5,ic=st.cat!==pets?cat()[2]:['Cat','','','','','','Dog','Bird','Fish','Settings2','TreePine'][i];
- return btn('topic:'+i,(sub?'':icon(ic))+d+tick,'item'+(sub?' subitem':'')+(st.dir===d?' chosen':''),'aria-pressed="'+(st.dir===d)+'"');
+ // Keep a full path so repeated labels such as Переселенцы are unambiguous.
+ const rows=[];
+ groupsForSelection().forEach((group,g)=>{
+  const parentIndex=rows.length;
+  group.forEach((name,j)=>{
+   const ic=st.cat===pets?['Cat','Dog','Bird','Fish','Settings2','TreePine'][g]:catBy(st.pair||st.cat)[2];
+   rows.push({name,ic,parent:j?parentIndex:-1,title:directionTitle(name,j?group[0]:'')});
+  });
+ });
+ temp={rows,selected:rows.findIndex(r=>r.title===st.dir)};
+ const options=rows.map(({name,ic,parent},i)=>{
+  const sub=parent>=0;
+  return btn('topic:'+i,(sub?'':icon(ic))+esc(name)+tick,'item'+(sub?' subitem':''),'aria-pressed="false"');
  }).join('');
  display('topics','Уточнить направление','Target','<div class="stack">'+options+'</div>',cancel()+ok('topic-ok','Выбрать'));
+ selectTopic(temp.selected);
+}
+function selectTopic(index){
+ temp.selected=index;
+ modal.querySelectorAll('.stack .item').forEach((button,i)=>{
+  const marked=index===i||temp.rows[index]?.parent===i;
+  button.classList.toggle('chosen',marked);
+  button.setAttribute('aria-pressed',String(marked));
+ });
 }
 function selectItem(selector,button){
  modal.querySelectorAll(selector).forEach(b=>{b.classList.toggle('chosen',b===button);b.setAttribute('aria-pressed',String(b===button))})
@@ -354,7 +420,7 @@ function demo(){
 }
 function finish(){
  const f=ctf();
- const lines=[['Повод',occLabel()],['Категория',st.cat],...(f?[['Фонд',f.name]]:st.dir?[['Направление',st.dir]]:[]),['Цель сбора',euro(st.goal)],['Доступ',st.private?'По ссылке':'Открытый']];
+ const lines=[['Повод',occLabel()],['Категория',categoryTitle()],...(f?[['Фонд',f.name]]:st.dir?[['Направление',st.dir]]:[]),['Цель сбора',euro(st.goal)],['Доступ',st.private?'По ссылке':'Открытый']];
  display('finish','Черновик готов','CircleCheck',`<p>Это конец учебного сценария. Сбор не опубликован. Деньги и данные формы никуда не отправлены.</p><div class="sum-list part">${lines.map(([k,v])=>`<div class="row between"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`,btn('close','Вернуться к форме','btn sm ghost')+ok('restart','Начать заново'));
 }
 function invalid(el,txt){
@@ -362,6 +428,7 @@ function invalid(el,txt){
  (el.closest('.field')||el.parentElement).append(err);el.focus();el.scrollIntoView({block:'center'});return false
 }
 function validate(){
+ if(st.step===2&&!st.cat)return false;
  document.querySelectorAll('.error').forEach(e=>e.remove());document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
  for(const el of root.querySelectorAll('input:not(:disabled)')){
  if(el.required&&!el.value.trim())return invalid(el,'Заполните это поле');
@@ -372,6 +439,7 @@ function validate(){
  return true;
 }
 function go(n,remember=true){
+ if(n>2&&!st.cat)n=2;
  closePopup();st.step=n;
  if(remember){try{history.pushState({donateStep:n},'',location.href)}catch(e){}}
  render(true)
@@ -428,8 +496,8 @@ document.addEventListener('click',e=>{
  case 'category':category(id);break;
  case 'role':st.role=id;render();break;
  case 'topics':openTopics();break;
- case 'topic':temp.selected=cat()[3][id];selectItem('.stack .item',el);break;
- case 'topic-ok':if(temp.selected)apply({dir:temp.selected,fid:null});else closePopup();break;
+ case 'topic':selectTopic(id);break;
+ case 'topic-ok':if(temp.selected>=0)apply({dir:temp.rows[temp.selected].title,fid:null});else closePopup();break;
  case 'direct':fundsOpen(true);break;
  case 'funds':fundsOpen();break;
  case 'clear':temp.q='';$('#fundquery').value='';filterFunds();$('#fundquery').focus();break;
