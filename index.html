@@ -20,27 +20,33 @@ h1,h2,h3{font-weight:600;text-wrap:pretty}h1{font-size:clamp(32px,1.67vw + 20px,
 .menu{position:absolute;top:calc(100% + 6px);z-index:11;left:0;width:100%;padding:6px;background:#fff;border:1px solid #e9e4e1;box-shadow:0 10px 24px #26180b19,0 1px 4px #1f120816;border-radius:14px;overflow:auto;max-height:min(350px,48vh);overscroll-behavior:contain}.menu.above{top:auto;bottom:calc(100% + 4px)}.menu .option{width:100%;justify-content:flex-start;min-height:42px;text-align:left;padding:7px 10px;border-radius:8px}.option[aria-selected=true]{font-weight:600;background:#f5f2f0}.option .tick{margin-left:auto}.option:hover{background:var(--soft)}.group-name{font-weight:600;font-size:14px;padding:12px 10px 8px;color:var(--secondary)}.role{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:72px;margin-top:24px;background:var(--soft);border-radius:14px}.role .field{width:160px;flex-shrink:0}.role p{font-size:17px;line-height:1.45}.role .menu{width:210px}
 
 
-.catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-template-rows:repeat(4,auto);grid-auto-flow:column;margin-top:12px}.catgrid button,.item{background:var(--bg);border-radius:12px;min-height:52px;padding:12px;font-size:15px;line-height:1.28;font-weight:500;gap:12px;justify-content:flex-start;text-align:left;width:100%}.catgrid button{font-size:16px}.catgrid button:hover,.item:hover{background:#eee9e6}.catgrid .i,.item>.i{color:var(--secondary)}.catgrid button.chosen,.item.chosen{color:#fff;background:var(--accent)}.chosen .i,.chosen .sub{color:inherit}.tick{display:flex;margin-left:auto}.summary{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;font-size:15px;background:var(--soft);padding:16px;border-radius:12px;flex-wrap:wrap;margin-top:24px;min-height:60px}.pick-links{gap:12px 18px;display:flex;align-items:center;flex-wrap:wrap}.pick-links button{font-size:15px;white-space:nowrap}.pick-links .i,.under svg{color:var(--secondary)}.under:hover .i{color:var(--red)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pick-head .under{font-size:14px;color:var(--secondary)}.recipient h2{font-size:24px}.recipient .summary{margin-top:14px}.recipient .info-link{font-size:15px}.recipient .summary .under{font-weight:550}.recipient .summary b{font-size:16px}.recipient .lead{gap:8px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;line-height:1.25;max-width:100%;text-align:left}.recipient .lead .mini-logo{width:34px;height:34px;border-radius:8px}.lead:hover{color:var(--red)}.howfunds{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:var(--secondary);font-size:14px;line-height:1.4}.howfunds>.i{margin-top:2px}.howfunds button{line-height:1.2}.quick .link-pick{justify-content:flex-start;gap:6px;max-width:fit-content;font-size:14px}.hint-btn{position:absolute;right:2px;top:-1px;z-index:1;font-size:13px;font-weight:450;color:#6b625d}.tiny{color:var(--secondary);font-size:13px}.notice{font-size:14px;padding:12px 14px;border-radius:12px;background:var(--soft);display:flex;align-items:flex-start;gap:9px}.notice .i{margin-top:2px}.notice.err,.error{color:#be000b}.error{font-size:14px;margin-top:4px}input[aria-invalid=true],textarea[aria-invalid=true]{outline:1.5px solid var(--red);outline-offset:-1.5px}.demo{margin-top:14px;font-size:14px}
+.catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-template-rows:repeat(4,auto);grid-auto-flow:column;margin-top:12px}.catgrid button,.item{background:var(--bg);border-radius:12px;min-height:52px;padding:12px;font-size:15px;line-height:1.28;font-weight:500;gap:12px;justify-content:flex-start;text-align:left;width:100%}.catgrid button{font-size:16px}.catgrid button:hover,.item:hover{background:#eee9e6}.catgrid .i,.item>.i{color:var(--secondary)}.catgrid button.chosen,.item.chosen{color:#fff;background:var(--accent)}.chosen .i,.chosen .sub{color:inherit}.tick{display:flex;margin-left:auto}.summary{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;font-size:15px;background:var(--soft);padding:16px;border-radius:12px;flex-wrap:wrap;margin-top:24px;min-height:60px}.pick-links{gap:12px 18px;display:flex;align-items:center;flex-wrap:wrap}.pick-links button{font-size:15px;white-space:nowrap}.pick-links .i,.under svg{color:var(--secondary)}.under:hover .i{color:var(--red)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pick-head .under{font-size:14px;color:var(--secondary)}.quick .link-pick{justify-content:flex-start;gap:6px;max-width:fit-content;font-size:14px}.tiny{color:var(--secondary);font-size:13px}.notice{font-size:14px;padding:12px 14px;border-radius:12px;background:var(--soft);display:flex;align-items:flex-start;gap:9px}.notice .i{margin-top:2px}.notice.err,.error{color:#be000b}.error{font-size:14px;margin-top:4px}input[aria-invalid=true],textarea[aria-invalid=true]{outline:1.5px solid var(--red);outline-offset:-1.5px}.demo{margin-top:14px;font-size:14px}
 aside{min-width:0;position:sticky;top:96px}aside>h3{margin-bottom:12px}.preview{border-radius:20px;box-shadow:var(--shadow);overflow:hidden;background:var(--surface)}.cover{aspect-ratio:3/2;position:relative;overflow:hidden;background:#d9ecf0}.cover img{display:block;position:absolute;object-fit:cover}.cover>.art{position:absolute;inset:0;width:100%;height:100%}.tag{position:absolute;left:12px;bottom:12px;padding:4px 8px;line-height:18px;border-radius:6px;background:#fffefef2;font-size:14px;font-weight:500}.pbody{padding:24px 24px 32px}.pbody .by{display:flex;gap:8px;align-items:center;color:var(--secondary);font-size:15px;font-weight:500}.by .round-pic{width:36px;height:36px}.by img{background:#e8e4de}.pbody h3{margin:12px 0;min-height:50px;font-size:20px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}.pbody p,.pbody .place{margin-top:8px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.pbody .place{font-size:13px;color:var(--secondary)}.pbody .place .i{margin-right:4px}.pbody .narrow{margin-top:5px;font-size:14px;color:var(--secondary)}.side-note{margin-top:16px;padding:16px;background:var(--soft);border-radius:12px;font-size:15px}.side-note h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}.side-note h3 svg{color:var(--secondary)}.pbody .story{white-space:pre-wrap;max-height:210px;overflow:auto}.pbody .money{padding-top:16px}.meter{height:6px;background:#ece9e7;border-radius:6px;margin-top:10px}
-dialog{border:none;background:#fffefd;border-radius:20px;margin:auto;padding:0;width:min(calc(100vw - 32px),512px);max-width:100%;max-height:min(90vh,880px);max-height:min(90svh,880px);overflow:visible;color:inherit;box-shadow:0 20px 55px -14px #23191336}dialog[open]{display:flex;flex-direction:column;animation:open .14s ease-out}dialog::backdrop{background:#110d0980}dialog h2{font-size:20px;line-height:1.25;gap:8px}dialog .head{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}dialog .body{padding:0 24px 4px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}dialog .controls{display:flex;align-items:center;gap:8px;padding:20px 24px 24px;justify-content:flex-end;flex-wrap:wrap;flex-shrink:0}.controls .ghost{margin-right:auto}.close{width:32px;height:32px;border-radius:10px;color:#908987;flex:none}.close:hover{background:var(--soft);color:var(--primary)}.search{position:relative;margin:0 24px 12px}.search input[type=search]{padding-right:44px;background:white}.search input::-webkit-search-cancel-button{display:none}.search button{position:absolute;width:40px;height:40px;top:4px;right:4px;background:var(--soft);border-radius:8px}.results{display:grid;gap:8px;align-content:start;max-height:min(41vh,384px);max-height:min(41svh,384px);overflow:auto;scrollbar-width:thin;padding-right:2px;overscroll-behavior:contain}.results .item{padding:8px 12px;gap:10px;min-height:64px}.item .sub{font-size:13px;line-height:1.36;display:block;margin-top:3px;font-weight:400}.item strong{display:block;font-weight:550}.item.chosen .sub{color:#fff}.rowitem{display:flex;gap:5px;align-items:stretch}.rowitem .item{min-width:0;flex:1}.details{color:var(--secondary);background:var(--bg);width:38px;flex:none;border-radius:10px}.details:hover{color:var(--red);background:var(--soft)}.stack{display:grid;gap:8px}.item.subitem{margin-left:24px;min-height:44px;width:calc(100% - 24px);font-size:15px}.empty{padding:28px 8px;min-height:134px;display:grid;place-items:center;gap:10px;text-align:center}.fprofile{display:flex;align-items:center;gap:16px}.fprofile .mini-logo{width:68px;height:68px;border:1px solid var(--soft)}dialog p{font-size:16px;line-height:1.5}dialog p+p,.fprofile+p{margin-top:14px}dialog .notice{margin:12px 0}.detail-list{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.detail-list span{font-size:14px;padding:5px 10px;background:var(--soft);border-radius:8px}.secondary-option{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}.secondary-option .under{flex-shrink:0}.transcript{background:var(--soft);padding:16px;font-size:15px;border-radius:12px;display:grid;gap:8px}.transcript span{display:block;color:var(--secondary);font-size:13px}.poll .item{min-height:56px}.quiz{grid-template-columns:1fr 1fr}.inactive{opacity:.55}
+dialog{border:none;background:#fffefd;border-radius:20px;margin:auto;padding:0;width:min(calc(100vw - 32px),512px);max-width:100%;max-height:min(90vh,880px);max-height:min(90svh,880px);overflow:visible;color:inherit;box-shadow:0 20px 55px -14px #23191336}dialog[open]{display:flex;flex-direction:column;animation:open .14s ease-out}dialog::backdrop{background:#110d0980}dialog h2{font-size:20px;line-height:1.25;gap:8px}dialog .head{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}dialog .body{padding:0 24px 4px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}dialog .controls{display:flex;align-items:center;gap:8px;padding:20px 24px 24px;justify-content:flex-end;flex-wrap:wrap;flex-shrink:0}.controls .ghost{margin-right:auto}.close{width:32px;height:32px;border-radius:10px;color:#908987;flex:none}.close:hover{background:var(--soft);color:var(--primary)}.search{position:relative;margin:0 24px 12px}.search input[type=search]{padding-right:44px;background:white}.search input::-webkit-search-cancel-button{display:none}.search button{position:absolute;width:40px;height:40px;top:4px;right:4px;background:var(--soft);border-radius:8px}.results{display:grid;gap:8px;align-content:start;max-height:min(41vh,384px);max-height:min(41svh,384px);overflow:auto;scrollbar-width:thin;padding-right:2px;overscroll-behavior:contain}.results .item{padding:8px 12px;gap:10px;min-height:64px}.stack{display:grid;gap:8px}.item.subitem{margin-left:24px;min-height:44px;width:calc(100% - 24px);font-size:15px}.empty{padding:28px 8px;min-height:134px;display:grid;place-items:center;gap:10px;text-align:center}.fprofile{display:flex;align-items:center;gap:16px}.fprofile .mini-logo{width:68px;height:68px;border:1px solid var(--soft)}dialog p{font-size:16px;line-height:1.5}dialog p+p,.fprofile+p{margin-top:14px}dialog .notice{margin:12px 0}.transcript{background:var(--soft);padding:16px;font-size:15px;border-radius:12px;display:grid;gap:8px}.transcript span{display:block;color:var(--secondary);font-size:13px}.inactive{opacity:.55}
 @keyframes open{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .check{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:15px;line-height:1.35}.check input{margin:0;flex:none;width:18px;height:18px;accent-color:var(--accent)}.tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:var(--soft);border:1px solid #d5cfcc;border-bottom:none;border-radius:12px 12px 0 0}.tools button{border-radius:6px;padding:8px}.tools button:hover{background:#fff}.content{display:block;min-height:170px;border-radius:0 0 12px 12px;overflow-wrap:anywhere;white-space:pre-wrap;max-height:340px;overflow-y:auto}.content:empty::before{content:attr(data-placeholder);color:#867f7c}.content ol,.content ul{margin:0}.content blockquote{margin:0;border-left:3px solid #aaa;padding:4px 12px}.file{margin-top:8px;display:flex;align-items:center;gap:12px}.file .cover{width:104px;flex:none;border-radius:10px}.file .round-pic{width:68px;height:68px}.file .btn{font-size:14px;padding:10px 12px}.file img{object-fit:cover}.field select{appearance:auto;display:block;padding-right:8px}.checks{display:grid;gap:16px}.amt{position:relative}.amt input{padding-right:50px!important}.amt span{position:absolute;top:13px;right:12px;color:var(--secondary)}.sum-list{display:grid;gap:12px}.sum-list .row{padding-bottom:12px;border-bottom:1px solid var(--soft);align-items:flex-start}.sum-list .row b{max-width:66%;text-align:right;overflow-wrap:anywhere}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--primary);color:white;border-radius:12px;padding:14px 20px;max-width:90%;width:max-content;box-shadow:var(--shadow);z-index:40}
 footer{padding:44px 0 48px;background:var(--soft);position:relative}footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}footer .footmark{width:100%}footer h3{font-size:23px;margin-bottom:8px}footer p{max-width:730px;font-size:14px;color:var(--secondary);margin-bottom:8px}
 @media(min-width:1500px){.how{padding-left:64px}.intro h1{font-size:76px}}
 @media(max-width:1150px){.wrap{width:calc(100% - 64px)}.layout{gap:24px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.bar-title{font-size:14px}.catgrid button{font-size:14px;gap:8px;padding:10px}.how{width:44%;padding:36px}.how h3,.how h2{font-size:22px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.how section{gap:18px}.how p{font-size:16px}.summary{gap:12px}.role{align-items:flex-start}.role p{font-size:16px}.layout aside .pbody{padding:20px}.intro p{font-size:19px}}
 @media(max-width:940px){.bar-title{display:none}.wrap{width:calc(100% - 48px)}.layout{grid-template-columns:1fr;gap:36px}.how{width:47%;padding:28px;gap:25px;border-radius:22px}.how .ring{--diam:46px}.how .ring:before{font-size:17px}.how section{gap:12px}.how h3{font-size:20px}.intro h1{font-size:clamp(44px,6.1vw,56px)}.intro p,.occasions>p{font-size:17px}.landing{gap:4%}.intro{width:49%}.step{font-size:14px;padding:8px}.progress{gap:20px;margin-bottom:32px}.progress .ring{--diam:78px}.steps{margin-left:-8px}.occasions{margin-top:80px}.tile{font-size:15px;padding:12px}.tiles{gap:10px}.tile .round-pic{width:46px;height:46px}aside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px 20px}aside>h3{grid-column:1/-1;margin-bottom:0}.side-note{margin-top:0}.catgrid button{font-size:15px}#root{padding:32px 0 64px}}
-@media(max-width:740px){.wrap{width:calc(100% - 32px)}.brand{gap:7px}.brand .mark{width:26px;height:26px}.logotype{width:117px}.topnav{gap:10px}#bar>.wrap{height:59px;gap:4px}.topnav .btn{font-size:14px;min-height:38px;padding:9px 13px;min-width:0}.testflag{font-size:11px;padding:5px 6px;max-width:78px}.landing{display:grid;gap:26px}.intro,.how{width:100%}.intro h1{font-size:clamp(40px,10.6vw,57px)}.intro p{font-size:16px;line-height:1.4}.how section{gap:16px}.how{gap:20px;padding:22px}.how h3{font-size:18px}.how p{font-size:15px}.quick{margin-top:20px}.occasions{margin-top:56px}.occasions>h2{font-size:30px}.tiles{grid-template-columns:1fr 1fr}.tile{flex-direction:column;gap:8px;text-align:center}.chips{margin:14px 0}.chips button{font-size:14px;padding:10px 12px;min-height:40px}.layout{gap:28px}#root{padding:24px 0 50px}.progress{display:block;position:relative;margin-bottom:20px;min-height:auto}.progress .ring{--diam:47px;position:absolute;left:0;top:0}.progress h1{font-size:clamp(24px,5vw,32px);padding-left:60px;min-height:47px;display:flex;align-items:center}.steps{margin:14px -4px 0;display:grid;grid-template-columns:.75fr 1.2fr 1.1fr 1fr;gap:4px}.step{border-top:3px solid #e7e0dc;font-size:12px;line-height:1.2;border-radius:0;justify-content:center;text-align:center;gap:4px;padding:8px 1px 2px}.step.past{border-color:#ffbda5}.step.here{background:none;color:var(--red);border-color:var(--red)}.step .i,.step .num{display:none}.box{padding:18px;border-radius:16px}h2,.recipient h2{font-size:22px;gap:8px}.desc,.role p{font-size:15px}.recipient .summary{margin-top:12px}.summary{margin-top:16px;padding:12px;border-radius:12px;gap:12px}.pick-links{gap:12px 14px;flex-wrap:wrap}.pick-links button{font-size:14px}.pick-head .under{font-size:13px}.role{margin-top:16px;flex-direction:column}.role .field{width:100%}.role .menu{width:100%}.fields{grid-template-columns:1fr;gap:14px}.part{margin-top:18px}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:6px}.catgrid button{padding:10px 8px;min-height:48px;gap:6px;font-size:14px}.catgrid .i{width:16px;height:16px}.catgrid button.chosen .tick{display:none}.actions{margin-top:18px}.actions .btn{padding:12px 16px;min-width:0;min-height:48px;font-size:16px}.layout aside{display:block}aside h3{margin-bottom:12px}.side-note{margin-top:12px}.pbody h3{min-height:unset}.btn{font-size:16px}.menu{max-height:min(46vh,314px);max-height:min(46svh,314px)}.pbody{padding:18px}.side-note h3{margin-bottom:4px}.pick-head{align-items:baseline}.howfunds{font-size:13px}.quiz{grid-template-columns:1fr}.footmark .brand{transform-origin:left center}footer{padding:32px 0}footer h3{font-size:20px}.file .cover{width:95px}.file .btn{padding:10px}.checks .check{align-items:flex-start}dialog{border-radius:18px}dialog .head{padding:16px}dialog .body{padding:0 16px 3px}dialog .controls{padding:14px 16px 18px}dialog .search{margin:0 16px 10px}.results .item{padding:9px 8px;gap:8px;font-size:14px}.results .mini-logo{width:40px;height:40px}.details{width:34px}.results{max-height:46svh}.info-link{font-size:14px}.item.subitem{margin-left:12px;width:calc(100% - 12px)}}
-@media(max-width:390px){.wrap{width:calc(100% - 24px)}.brand .logotype{width:97px}.testflag{font-size:10px;max-width:64px}.topnav{gap:6px}.topnav .btn{padding:8px 10px;font-size:13px}.box{padding:14px}.steps{margin-left:0;margin-right:0}.step{font-size:11px}.catgrid button{padding:8px 5px;font-size:12px}.pick-links button{font-size:13px}.hint-btn{font-size:12px}.catgrid .i{width:14px}.btn.sm{padding:10px 12px}}
+@media(max-width:740px){.wrap{width:calc(100% - 32px)}.brand{gap:7px}.brand .mark{width:26px;height:26px}.logotype{width:117px}.topnav{gap:10px}#bar>.wrap{height:59px;gap:4px}.topnav .btn{font-size:14px;min-height:38px;padding:9px 13px;min-width:0}.testflag{font-size:11px;padding:5px 6px;max-width:78px}.landing{display:grid;gap:26px}.intro,.how{width:100%}.intro h1{font-size:clamp(40px,10.6vw,57px)}.intro p{font-size:16px;line-height:1.4}.how section{gap:16px}.how{gap:20px;padding:22px}.how h3{font-size:18px}.how p{font-size:15px}.quick{margin-top:20px}.occasions{margin-top:56px}.occasions>h2{font-size:30px}.tiles{grid-template-columns:1fr 1fr}.tile{flex-direction:column;gap:8px;text-align:center}.chips{margin:14px 0}.chips button{font-size:14px;padding:10px 12px;min-height:40px}.layout{gap:28px}#root{padding:24px 0 50px}.progress{display:block;position:relative;margin-bottom:20px;min-height:auto}.progress .ring{--diam:47px;position:absolute;left:0;top:0}.progress h1{font-size:clamp(24px,5vw,32px);padding-left:60px;min-height:47px;display:flex;align-items:center}.steps{margin:14px -4px 0;display:grid;grid-template-columns:.75fr 1.2fr 1.1fr 1fr;gap:4px}.step{border-top:3px solid #e7e0dc;font-size:12px;line-height:1.2;border-radius:0;justify-content:center;text-align:center;gap:4px;padding:8px 1px 2px}.step.past{border-color:#ffbda5}.step.here{background:none;color:var(--red);border-color:var(--red)}.step .i,.step .num{display:none}.box{padding:18px;border-radius:16px}h2{font-size:22px;gap:8px}.desc,.role p{font-size:15px}.summary{margin-top:16px;padding:12px;border-radius:12px;gap:12px}.pick-links{gap:12px 14px;flex-wrap:wrap}.pick-links button{font-size:14px}.pick-head .under{font-size:13px}.role{margin-top:16px;flex-direction:column}.role .field{width:100%}.role .menu{width:100%}.fields{grid-template-columns:1fr;gap:14px}.part{margin-top:18px}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:6px}.catgrid button{padding:10px 8px;min-height:48px;gap:6px;font-size:14px}.catgrid .i{width:16px;height:16px}.catgrid button.chosen .tick{display:none}.actions{margin-top:18px}.actions .btn{padding:12px 16px;min-width:0;min-height:48px;font-size:16px}.layout aside{display:block}aside h3{margin-bottom:12px}.side-note{margin-top:12px}.pbody h3{min-height:unset}.btn{font-size:16px}.menu{max-height:min(46vh,314px);max-height:min(46svh,314px)}.pbody{padding:18px}.side-note h3{margin-bottom:4px}.pick-head{align-items:baseline}.footmark .brand{transform-origin:left center}footer{padding:32px 0}footer h3{font-size:20px}.file .cover{width:95px}.file .btn{padding:10px}.checks .check{align-items:flex-start}dialog{border-radius:18px}dialog .head{padding:16px}dialog .body{padding:0 16px 3px}dialog .controls{padding:14px 16px 18px}dialog .search{margin:0 16px 10px}.results .item{padding:9px 8px;gap:8px;font-size:14px}.results .mini-logo{width:40px;height:40px}.results{max-height:46svh}.info-link{font-size:14px}.item.subitem{margin-left:12px;width:calc(100% - 12px)}}
+@media(max-width:390px){.wrap{width:calc(100% - 24px)}.brand .logotype{width:97px}.testflag{font-size:10px;max-width:64px}.topnav{gap:6px}.topnav .btn{padding:8px 10px;font-size:13px}.box{padding:14px}.steps{margin-left:0;margin-right:0}.step{font-size:11px}.catgrid button{padding:8px 5px;font-size:12px}.pick-links button{font-size:13px}.catgrid .i{width:14px}.btn.sm{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 
-#modal .item:not(.chosen) .tick{display:none}.big-photo .round-pic{width:min(65vw,330px);height:min(65vw,330px);margin:auto}input:disabled{color:#98928f!important;background:#f6f4f3!important}.item,.lead{overflow-wrap:anywhere}#modal .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto)}#modal .catgrid button{font-size:14px}#modal .catgrid .i{width:16px}#modal .catgrid .tick{display:none}#modal .controls:empty{padding:10px}.howfunds button{margin-right:5px}.summary .lead{min-width:0}.tag{max-width:90%;overflow-wrap:anywhere}.role p{overflow-wrap:anywhere;min-width:0}
-@media(max-width:445px){#modal .catgrid button{font-size:13px;padding:8px;gap:4px}#modal .catgrid button .i{display:none}#modal .catgrid{gap:5px}.rowitem .item{padding:8px}.item .mini-logo{width:35px;height:35px}.results .item .sub{font-size:12px}.btn.sm{font-size:14px}.howfunds .under{margin-top:3px}}
+#modal .item:not(.chosen) .tick{display:none}.big-photo .round-pic{width:min(65vw,330px);height:min(65vw,330px);margin:auto}input:disabled{color:#98928f!important;background:#f6f4f3!important}.item{overflow-wrap:anywhere}#modal .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto)}#modal .catgrid button{font-size:14px}#modal .catgrid .i{width:16px}#modal .catgrid .tick{display:none}#modal .controls:empty{padding:10px}.tag{max-width:90%;overflow-wrap:anywhere}.role p{overflow-wrap:anywhere;min-width:0}
+@media(max-width:445px){#modal .catgrid button{font-size:13px;padding:8px;gap:4px}#modal .catgrid button .i{display:none}#modal .catgrid{gap:5px}.item .mini-logo{width:35px;height:35px}.btn.sm{font-size:14px}}
+
+.selected-line{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;min-width:0}
+.profile-link{flex-shrink:0}.catgrid button{min-width:0;overflow-wrap:anywhere}
+.results .item{min-width:0}.results .grow{min-width:0;overflow-wrap:anywhere}
+@media(max-width:740px){.pick-links{gap:4px 14px}.pick-links button{min-height:34px}.summary{gap:8px}.catgrid button{font-size:clamp(12px,3.55vw,14px)}.pick-head h3{font-size:16px}}
+@media(max-width:360px){.catgrid button{gap:4px;font-size:12px;padding:8px 4px;letter-spacing:-.2px}.catgrid button .i{width:13px}}
 </style>
 </head>
 <body>
 <header id="bar"></header><main id="root"></main>
-<footer><div class="wrap"><div class="footmark"></div><div><h3>Делайте <em>добро</em> — повод найдётся!</h3><p>Учебный прототип для исследования. Публикация и переводы отключены. Используйте только вымышленные данные. Названия фондов приведены для примера, доступные сочетания с направлениями смоделированы.</p></div><button data-a="reset" class="under">Начать заново</button></div></footer>
+<footer><div class="wrap"><div class="footmark"></div><div><h3>Делайте <em>добро</em> — повод найдётся!</h3><p>Учебный прототип для исследования. Публикация и переводы отключены. Используйте только вымышленные данные. Список фондов приведён для примера.</p></div><button data-a="reset" class="under">Начать заново</button></div></footer>
 <dialog id="modal" aria-labelledby="modal-heading"></dialog><div role="status" id="toast" hidden></div>
 <noscript>Включите JavaScript для работы интерактивного прототипа.</noscript>
 <script>
@@ -124,42 +130,45 @@ const cats=[
 const catBy=n=>cats.find(c=>c[0]===n)||cats[11];
 const petThemes=cats[8][3];
 const profiles=[
-['БФ «Маленькие друзья с большим сердцем»','Помощь бездомным животным, уход и поиск дома.',[0,1,2,3],'24467/5e63db0ecc296b7be5581d0a7b5cc102_261202.png','PawPrint'],
-['Банк еды «Русь»','Собирает и передаёт корм приютам для животных.',[0,1],'20130/518f61983616397313d4c725a071446c_261216.png','HandHeart'],
-['Кот и пёс','Помогает кошкам и собакам в приюте, лечит животных и ищет им дом.',[0,1,2,3,4,5],'27139/1d6483f16b96032df442190b097bcaaf_261208.png','Dog','Ижевск','АНО ЦРЖ «Раздолье» заботится о животных в приюте «Кот и пёс» и центре «Раздолье». Команда помогает животным восстановиться и привлекает волонтёров.'],
-['БФ Оливия','Помогает бездомным кошкам и собакам найти семью.',[0,1,2,3,4,5],'27079/3b96ae5147096823fdcb0d3c9aeb2588_261202.svg','House','Санкт-Петербург'],
-['АНО «Дом Зайца»','Спасение и реабилитация зайцев и других диких животных.',[7,8],'27046/d5306f2a29f87ac136568ec62f69ff8f_261202.png','Rabbit'],
-['АНО «Одной Крови»','Донорство крови и ветеринарная помощь животным.',[2,6],'26987/a00ce20a70d08516fb72a0a147720396_261202.png','HeartPulse'],
-['Центр помощи животным «Доброе Сердце»','Забота о животных, оказавшихся без хозяев.',[0,1,2,3,4],'26756/9f7e3ccb600ddf558590ac4f0774c7da_261202.png','Heart'],
-['Приют «Шуйские Хвостики»','Содержание животных в приюте и поиск новых хозяев.',[0,1,2,3,4,5],'26679/8ce4b59c2d922e4180eee7d84aec0b7a_261202.png','Dog'],
-['БФ «Остров добра»','Помощь животным в сложных ситуациях.',[0,1,2,3],'26642/91dae3b1c59aa7e84aeb356efbaed627_261202.png','HandHeart'],
-['Фонд «Дорог Каждый»','Забота о животных и их лечение.',[0,1,2,3,6],'26507/d3cde28764a7d5391cbc46ec37b0e577_261202.png','HeartHandshake'],
-['Фонд «Проект Майский день»','Спасение животных, реабилитация и уход.',[1,2,6],'26506/6e9e392212a5b210f976324c854b45f7_261202.png','Sun'],
-['БФ «Планета кошек»','Помощь кошкам, лечение и поиск дома.',[0,1,2,3,5],'26498/0e85c458f492ad4d17e7c1c09d626a9e_261202.png','Cat']
+['БФ «Маленькие друзья с большим сердцем»','Помощь бездомным животным, уход и поиск дома.','24467/5e63db0ecc296b7be5581d0a7b5cc102_261202.png','PawPrint'],
+['Банк еды «Русь»','Собирает и передаёт корм приютам для животных.','20130/518f61983616397313d4c725a071446c_261216.png','HandHeart'],
+['Кот и пёс','Помогает кошкам и собакам в приюте, лечит животных и ищет им дом.','27139/1d6483f16b96032df442190b097bcaaf_261208.png','Dog','Ижевск','АНО ЦРЖ «Раздолье» заботится о животных в приюте «Кот и пёс» и центре «Раздолье». Команда помогает животным восстановиться и привлекает волонтёров.'],
+['БФ Оливия','Помогает бездомным кошкам и собакам найти семью.','27079/3b96ae5147096823fdcb0d3c9aeb2588_261202.svg','House','Санкт-Петербург'],
+['АНО «Дом Зайца»','Спасение и реабилитация зайцев и других диких животных.','27046/d5306f2a29f87ac136568ec62f69ff8f_261202.png','Rabbit'],
+['АНО «Одной Крови»','Донорство крови и ветеринарная помощь животным.','26987/a00ce20a70d08516fb72a0a147720396_261202.png','HeartPulse'],
+['Центр помощи животным «Доброе Сердце»','Забота о животных, оказавшихся без хозяев.','26756/9f7e3ccb600ddf558590ac4f0774c7da_261202.png','Heart'],
+['Приют «Шуйские Хвостики»','Содержание животных в приюте и поиск новых хозяев.','26679/8ce4b59c2d922e4180eee7d84aec0b7a_261202.png','Dog'],
+['БФ «Остров добра»','Помощь животным в сложных ситуациях.','26642/91dae3b1c59aa7e84aeb356efbaed627_261202.png','HandHeart'],
+['Фонд «Дорог Каждый»','Забота о животных и их лечение.','26507/d3cde28764a7d5391cbc46ec37b0e577_261202.png','HeartHandshake'],
+['Фонд «Проект Майский день»','Спасение животных, реабилитация и уход.','26506/6e9e392212a5b210f976324c854b45f7_261202.png','Sun'],
+['БФ «Планета кошек»','Помощь кошкам, лечение и поиск дома.','26498/0e85c458f492ad4d17e7c1c09d626a9e_261202.png','Cat']
 ];
-const funds=profiles.map(([name,desc,ids,pic,ic,city,about],id)=>({name,desc,dirs:ids.map(i=>petThemes[i]),pic:assets+'uploads/funds/'+pic,ic,city,about,id,cat:pets}));
+const funds=profiles.map(([name,desc,pic,ic,city,about],id)=>({name,desc,pic:assets+'uploads/funds/'+pic,ic,city,about,id,cat:pets}));
 const extra=[
-[0,'Подари жизнь','Помощь детям с онкологическими и другими тяжёлыми заболеваниями.',[3]],
-[0,'Волонтёры в помощь детям-сиротам','Забота о детях без попечения родителей и поддержка семей.',[0,1,2]],
-[1,'Старшие Братья Старшие Сёстры','Индивидуальное наставничество для подростков.',[0,1]],
-[2,'Живой','Поддержка взрослых, которым необходимо лечение.',[0,1]],
-[3,'Старость в радость','Помощь пожилым людям дома и в учреждениях.',[0,1,2]],
-[4,'Ночлежка','Помощь людям без дома.',[0,1,2]],
-[5,'Вера','Поддержка хосписов и паллиативной помощи.',[2]],
-[6,'Перспектива','Поддержка людей с инвалидностью и развитие доступной среды.',[0,1]],
-[7,'ЛизаАлерт','Поиск пропавших людей.',[0,2]],
-[9,'Заповедное посольство','Поддержка особо охраняемых природных территорий.',[0,1,2]],
-[10,'Друзья','Развитие благотворительности и профессионального волонтёрства.',[2]]];
-extra.forEach(([i,name,desc,ds])=>funds.push({id:funds.length,cat:cats[i][0],name,desc,dirs:ds.map(x=>cats[i][3][x]),ic:cats[i][2]}));
+[0,'Подари жизнь','Помощь детям с онкологическими и другими тяжёлыми заболеваниями.'],
+[0,'Волонтёры в помощь детям-сиротам','Забота о детях без попечения родителей и поддержка семей.'],
+[1,'Старшие Братья Старшие Сёстры','Индивидуальное наставничество для подростков.'],
+[2,'Живой','Поддержка взрослых, которым необходимо лечение.'],
+[3,'Старость в радость','Помощь пожилым людям дома и в учреждениях.'],
+[4,'Ночлежка','Помощь людям без дома.'],
+[5,'Вера','Поддержка хосписов и паллиативной помощи.'],
+[6,'Перспектива','Поддержка людей с инвалидностью и развитие доступной среды.'],
+[7,'ЛизаАлерт','Поиск пропавших людей.'],
+[9,'Заповедное посольство','Поддержка особо охраняемых природных территорий.'],
+[10,'Друзья','Развитие благотворительности и профессионального волонтёрства.']];
+extra.forEach(([i,name,desc])=>funds.push({id:funds.length,cat:cats[i][0],name,desc,ic:cats[i][2]}));
 const roles=['Я','Группа людей','Организация'];
 const headings=['Каждый повод может стать событием','Каждый повод может стать событием','Определите, кого будете поддерживать','Немного данных об авторе события','Что, где и когда вы планируете организовать','Вдохновляйте своей историей, не жалея слов','Финальный шаг для создания вашего события'];
 const test={name:'Алекс',email:'test@example.org',title:'День рождения друга',story:'В честь дня рождения друга мы хотим вместе помочь животным.'};
-const interview=new URLSearchParams(location.search).get('step')==='3'||location.hash==='#interview';
-function defaults(draft=false){return {step:draft?3:0,occ:draft?birthday:just,cat:draft?pets:all,dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(draft?test:{})}}
-let st=defaults(interview),group=0,expanded=false,menu='',focusOrigin=null,panel='',temp={},timer,finalised=false;
+// The previous interview bookmark (?step=3) now opens the recipient step too.
+const params=new URLSearchParams(location.search);
+const directStep=['2','3'].includes(params.get('step'));
+const interview=directStep||params.get('interview')==='1'||location.hash==='#interview';
+function defaults(draft=false){return {step:draft&&directStep?2:0,occ:draft?birthday:just,cat:draft?pets:all,dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(draft?test:{})}}
+let st=defaults(interview),group=0,expanded=false,menu='',focusOrigin=null,panel='',temp={},timer;
 const ctf=()=>funds[st.fid], cat=()=>catBy(st.cat);
 const occLabel=()=>st.occ==='Свой повод'?(st.custom||'Свой повод'):st.occ;
-const selection=()=>[ctf()?.name,st.dir].filter(Boolean).join(' · ')||st.cat;
+const selection=()=>ctf()?.name||st.dir||st.cat;
 const directionTitle=s=>petThemes.slice(1,6).includes(s)?'Бездомные животные, '+s.toLowerCase():s;
 const euro=v=>Number(v||0).toLocaleString('ru-RU')+' ₽';
 const fundLogo=f=>`<span class="mini-logo">${icon(f.ic,24)}${img(f.pic)}</span>`;
@@ -180,10 +189,10 @@ function cover(tag=true){return `<div class="cover">${coverArt()}${img(st.cover|
 
 function header(){
  const f=ctf();
- bar.innerHTML=`<div class="wrap">${logo()}${f?btn('info:'+f.id,fundLogo(f)+`<span><b>${esc(f.name)}</b><small>${f.city?icon('MapPin',14)+' '+f.city:'Об организации'}</small></span>`,'bar-title'):`<div class="bar-title">${headings[st.step]}</div>`}<div class="topnav">${btn('demo','Учебный прототип','testflag')}${btn('home','В начало','btn sm red')}</div></div>`;
+ bar.innerHTML=`<div class="wrap">${logo()}${f?`<div class="bar-title">${fundLogo(f)}<span><b>${esc(f.name)}</b>${f.city?'<small>'+icon('MapPin',14)+' '+esc(f.city)+'</small>':''}</span></div>`:`<div class="bar-title">${headings[st.step]}</div>`}<div class="topnav">${btn('demo','Учебный прототип','testflag')}${btn('home','В начало','btn sm red')}</div></div>`;
 }
 const ring=(p,n='')=>`<div class="ring" aria-hidden="true" style="--pct:${p}%" data-index="${n}"></div>`;
-function picker(type,label,body){return `<div class="field">${label?`<span>${label}</span>`:''}${btn('menu:'+type,body+icon('ChevronDown',16),'picker','aria-haspopup="listbox" aria-expanded="false" aria-label="'+(type==='occ'?'Повод':type==='cat'?'Кому помогаем':'Кто создаёт сбор')+'"')}${type==='cat'&&st.cat===all&&st.fid===null?btn('quiz','Помочь выбрать?','hint-btn under'):''}</div>`}
+function picker(type,label,body){return `<div class="field">${label?`<span>${label}</span>`:''}${btn('menu:'+type,body+icon('ChevronDown',16),'picker','aria-haspopup="listbox" aria-expanded="false" aria-label="'+(type==='occ'?'Повод':type==='cat'?'Кому помогаем':'Кто создаёт сбор')+'"')}</div>`}
 function progress(){
  const s=st.step,g=Math.min(4,s);
  return `<div class="progress">${ring([0,14.3,28.6,42.85,57.14,71.43,85.71][s])}<div><h1>Создание доброго события</h1><div class="steps" aria-label="Шаги создания события">${['Повод','Кому помогаем','Кто помогает','О событии'].map((x,i)=>`<span class="step ${g>i+1?'past':g===i+1?'here':''}" ${g===i+1?'aria-current="step"':''}>${g>i+1?icon('Check',16):`<span class="num">${i+1}</span>`}${x}</span>`).join('')}</div></div></div>`
@@ -213,24 +222,21 @@ function occasion(){
  return `<div class="box"><h2>${icon('Gift',24)}Повод для доброго события</h2><p class="desc">Выберите событие, которое хотите посвятить благотворительности.</p><div class="part">${picker('occ','Повод',occasionPic(st.occ)+esc(occLabel()))}</div>${st.occ==='Свой повод'?`<div class="part">${field('custom','Ваш повод','Название повода','text','',true)}</div>`:''}</div>`
 }
 const mini=(a,ic,t)=>btn(a,icon(ic,16)+t,'under');
-function helpBlock(compact){
- const f=ctf(),show=st.dir||f;
- const subject=f?fundLogo(f):icon(cat()[2],19);
- const summary=compact?btn(f?'info:'+f.id:'categories',subject+`<span class="break">${esc(selection())}</span>`+icon(f?'Info':'ChevronDown',16),'lead'):`<span class="break"><b>Вы выбрали</b> — ${esc(f?selection():st.dir?directionTitle(st.dir):st.cat)}</span>`;
- let explanation=f?(st.dir?'Пожертвования получит выбранный фонд на указанное направление.':'Все пожертвования получит выбранный фонд.'):(st.cat===all?'Фонды разных направлений получают пожертвования по очереди. Суммы могут различаться.':'Фонды этого направления получают пожертвования по очереди. Суммы могут различаться.');
- return `<div class="summary">${summary}<div class="pick-links">${mini('topics','Target',st.dir?'Изменить направление':'Уточнить направление')}${mini('funds','Heart',f?'Изменить фонд':'Выбрать фонд')}</div></div>
- <div class="howfunds">${icon('Info',16)}<div>${explanation} ${f?btn('info:'+f.id,'О фонде','under'):btn('distribution','Как это работает?','under')} ${f&&st.dir?btn('no-fund','Оставить только направление','under'):''} ${show?btn('general','Оставить только категорию','under'):''}</div></div>`
+function helpBlock(){
+ const f=ctf();
+ const selected=f?f.name:st.dir?directionTitle(st.dir):st.cat;
+ const profile=f?btn('info:'+f.id,'О фонде','under profile-link'):'';
+ return `<div class="summary"><div class="selected-line"><span class="break"><b>Вы выбрали:</b> ${esc(selected)}</span>${profile}</div><div class="pick-links">${mini('topics','Target','Уточнить направление')}${mini('funds','Heart','Выбрать фонд')}</div></div>`
 }
 function categoryGrid(){return `<div class="catgrid">${cats.map(([n,,ic],i)=>btn('category:'+i, icon(ic,19)+n+(st.cat===n?tick:''),st.cat===n?'chosen':'','aria-pressed="'+(st.cat===n)+'"')).join('')}</div>`}
 function helpStep(){
  return `<div class="box"><h2>${icon('HandHeart',24)}Кому поможет ваше событие</h2>
- <p class="desc">Выберите направление помощи или конкретный фонд. Если фонд принимает пожертвования на выбранную цель, можно указать и фонд, и направление.</p>
- <div class="pick-head part"><h3>Выберите направление помощи</h3>${mini('quiz','CircleHelp','Помочь выбрать?')}</div>${categoryGrid()}${helpBlock(false)}</div>`
+ <p class="desc">В адрес какого благотворительного проекта вы посвящаете своё событие. Можете выбрать по своему усмотрению определённый фонд или направление помощи.</p>
+ <div class="pick-head part"><h3>Выберите направление помощи:</h3></div>${categoryGrid()}${helpBlock()}</div>`
 }
 function author(){
  const r=st.role;
- return `<section class="box recipient"><div class="pick-head"><h2>${icon('HandHeart',24)}Кому помогаем</h2>${mini('categories','Pencil','Изменить категорию')}</div>${helpBlock(true)}</section>
- <div class="box"><h2>${icon('UsersRound',24)}Кто создает сбор</h2><p class="desc">Сбор может создать человек, группа людей или организация. Выберите вариант, который подходит для вашего события. Анонимные события не вызывают доверия.</p>
+ return ` <div class="box"><h2>${icon('UsersRound',24)}Кто создает сбор</h2><p class="desc">Сбор может создать человек, группа людей или организация. Выберите вариант, который подходит для вашего события. Анонимные события не вызывают доверия.</p>
  <div class="role">${picker('role','',roles[r])}<p>${r?'создаёт':'создаю'} сбор в поддержку: <b>${esc(selection())}</b> по случаю: <b>${esc(occLabel())}</b></p></div>
  <div class="fields part">${field('name','Ваше имя','Введите ваше имя','text','UserRound',true)}${field('surname','Ваша фамилия','Введите вашу фамилию','text','UserRound')}${field('email','Ваш email','Введите ваш email','email','AtSign',true)}${field('dob','Ваш день рождения','','date','CalendarDays',false,'max="'+new Date().toISOString().slice(0,10)+'"')}${r?`<div class="full">${field('org',r===1?'Название группы':'Название организации','Введите название','text','UsersRound',true)}</div>`:''}</div>
  <div class="sub demo">Только тестовые данные. ${btn('fill','Заполнить примером','under')}</div></div>`
@@ -263,9 +269,9 @@ function preview(){
  return `<h3>${st.step===5?'Описание события':'Превью события'}</h3><article class="preview">${cover()}<div class="pbody"><div class="by break">${avatar()}${esc(name)}</div><h3>${esc(st.title||'Название события')}</h3>
  ${st.step===5?`<p class="story">${esc(st.story)}</p>${st.insert?`<div class="cover">${img(st.insert)}</div>`:''}`:''}
  <p class="place">${st.online?icon('Wifi',14)+'Онлайн':icon('MapPin',14)+esc(st.city||'Город проведения')} ${!st.noDate&&st.date?' · '+esc(st.date.split('-').reverse().join('.')):''}</p>
- <p>Помогаем: <span id="preview-for">${esc(ctf()?.name||st.cat)}</span></p>${st.dir?`<p class="narrow">${esc(st.dir)}</p>`:''}
+ <p>Помогаем: <span id="preview-for">${esc(ctf()?.name||st.cat)}</span></p>
  ${st.step===6?`<div class="money"><div class="row between"><b>Цель сбора</b><strong>${euro(st.goal)}</strong></div><div class="meter"></div>${st.private?`<p>${icon('LockKeyhole',16)} По ссылке</p>`:''}<p class="muted">${esc(st.action)} · от ${euro(st.minimum)}</p></div>`:''}</div></article>
- <section class="side-note"><h3>${icon(n[0],16)}${n[1]}</h3><p>${st.step===2&&ctf()?'Все средства перечисляются выбранной организации. '+esc(ctf().name)+'.':n[2]}</p></section>`
+ <section class="side-note"><h3>${icon(n[0],16)}${n[1]}</h3><p>${n[2]}</p></section>`
 }
 function render(toTop=false){
  closeMenu();header();document.querySelector('.footmark').innerHTML=logo();
@@ -302,86 +308,53 @@ function closePopup(){if(modal.open)modal.close();panel='';modal.innerHTML='';if
 function apply(vals){Object.assign(st,vals);closePopup();render()}
 const ok=(a,label='Готово')=>btn(a,label,'btn sm red');
 const cancel=()=>btn('close','Отменить','btn sm ghost');
-const notice=t=>`<div class="notice">${icon('Info',16)}<span>${t}</span></div>`;
-function confirmChange(label,copy,act){
- display('confirm',label,'Info',`<p>${esc(copy)}</p>`,btn('close','Оставить как есть','btn sm ghost')+ok(act,'Изменить'));
+
+function category(i){
+ const choosingTopic=panel==='categories';
+ apply({cat:cats[i][0],dir:'',fid:null});
+ if(choosingTopic&&st.cat!==all)openTopics();
 }
-function categoryDialog(from='normal'){
- display('categories','Кому помогаем','HandHeart',`<div class="pick-head"><span class="sub">Выберите категорию помощи</span>${mini('quiz','CircleHelp','Помочь выбрать?')}</div>${categoryGrid()}`,cancel()+ok('close'));temp={from};
-}
-function category(i,confirmed=false){
- const name=cats[i][0];
- if(!confirmed&&st.cat!==name&&(st.fid!==null||st.dir))return confirmChange('Изменить категорию?','Если выбрать «'+name+'», мы снимем текущий выбор «'+selection()+'».','forceCat:'+i);
- const topics=panel==='categories'&&temp.from==='topics';
- if(name===st.cat&&!(!st.step&&st.fid!==null)){closeMenu();closePopup();return}
- apply({cat:name,dir:'',fid:null});if(topics&&name!==all)openTopics();
-}
-function fundsOpen(direct=false,restore=false){
- if(!restore)temp={direct,selected:st.fid,q:'',dir:direct?'':st.dir,cat:direct?all:st.cat};
- const filtered=temp.dir&&temp.cat!==all;
- const search=`<div class="search"><input autocomplete="off" type="search" aria-label="Поиск фонда" placeholder="${temp.cat===all?'Поиск по названию фонда':'Поиск среди фондов категории «'+esc(temp.cat)+'»'}" value="${esc(temp.q)}" id="fundquery">${btn('clear',icon('X',16),'','aria-label="Очистить поиск"')}</div>`;
- const state=filtered?`<div class="secondary-option"><span>${esc(temp.dir)}</span>${btn('moreFunds','Все фонды категории','under')}</div>`:'';
- display('funds','Выбрать фонд','Heart',state+'<div class="results" id="results"></div>',cancel()+ok('fund-ok'),search);
- filterFunds();if(restore&&temp.pos)$('#results').scrollTop=temp.pos;
+function fundsOpen(direct=false){
+ temp={selected:st.fid,q:'',cat:direct?all:st.cat};
+ const search=`<div class="search"><input autocomplete="off" type="search" aria-label="Поиск фонда" placeholder="${temp.cat===all?'Поиск по названию фонда':'Поиск среди фондов категории «'+esc(temp.cat)+'»'}" id="fundquery">${btn('clear',icon('X',16),'','aria-label="Очистить поиск"')}</div>`;
+ display('funds','Выбрать фонд','Heart','<div class="results" id="results"></div>',cancel()+ok('fund-ok'),search);
+ filterFunds();
 }
 function filterFunds(){
- const q=norm(temp.q);let opts=funds.filter(f=>(temp.cat===all||temp.cat===f.cat)&&(!temp.dir||f.dirs.includes(temp.dir))&&(!q||norm(f.name+' '+(f.city||'')).includes(q)));
- $('#results').innerHTML=opts.length?opts.map(f=>`<div class="rowitem">${btn('fund:'+f.id,fundLogo(f)+`<span class="grow"><strong>${esc(f.name)}</strong><span class="sub">${esc(f.desc)}</span></span>`+(temp.selected===f.id?tick:''),'item'+(temp.selected===f.id?' chosen':''),'aria-label="'+esc(f.name)+'" aria-pressed="'+(temp.selected===f.id)+'"')}${btn('info:'+f.id,icon('Info',18),'details','aria-label="Подробнее о фонде '+esc(f.name)+'"')}</div>`).join(''):
- `<div class="empty"><strong>${q?'Ничего не нашли':'В макете нет фондов с такой целью'}</strong><p class="sub">${q?'Проверьте название или попробуйте другой запрос.':'Можно продолжить с выбранным направлением.'}</p>${q?btn('clear','Очистить поиск','under'):btn('close','Вернуться к выбору','under')}</div>`;
+ const q=norm(temp.q);
+ const opts=funds.filter(f=>(temp.cat===all||temp.cat===f.cat)&&(!q||norm(f.name+' '+(f.city||'')).includes(q)));
+ $('#results').innerHTML=opts.length?opts.map(f=>btn('fund:'+f.id,fundLogo(f)+'<span class="grow">'+esc(f.name)+'</span>'+tick,'item'+(temp.selected===f.id?' chosen':''),'aria-pressed="'+(temp.selected===f.id)+'"')).join(''):
+ `<div class="empty"><strong>Ничего не нашли</strong><p class="sub">Проверьте название или попробуйте другой запрос.</p>${btn('clear','Очистить поиск','under')}</div>`;
 }
 function infoFund(id){
- const f=funds[id],fromList=panel==='funds';if(fromList)temp.pos=$('#results').scrollTop;
- display('profile','О фонде','Info',`<div class="fprofile">${fundLogo(f)}<div><h3>${esc(f.name)}</h3><span class="sub">${esc(f.city||f.cat)}</span></div></div><p>${esc(f.about||f.desc)}</p>
- <h3 class="part">Направления в макете</h3><div class="detail-list">${f.dirs.map(d=>`<span>${d}</span>`).join('')}</div>
- ${notice('Для исследования использованы примеры направлений. Условия настоящих сборов могут отличаться.')}`,
- fromList?back('list-back')+ok('chooseInfo:'+id,'Выбрать фонд'):btn('close','Закрыть','btn sm ghost')+ok('funds','Изменить фонд'));
+ const f=ctf();if(!f||id!==f.id)return;
+ display('profile','О фонде','Info',`<div class="fprofile">${fundLogo(f)}<div><h3>${esc(f.name)}</h3><span class="sub">${esc(f.city||f.cat)}</span></div></div><p>${esc(f.about||f.desc)}</p>`,ok('close','Готово'));
 }
-function setFund(id,force=false){
+function setFund(id){
  if(id===null)return closePopup();
- const f=funds[id],mismatch=st.dir&&!f.dirs.includes(st.dir);
- if(mismatch&&!force)return confirmChange('У этого фонда другая цель','В макете фонд «'+f.name+'» нельзя выбрать вместе с направлением «'+st.dir+'». Убрать направление и поддержать фонд в целом?','forceFund:'+id);
- apply({cat:f.cat,dir:mismatch?'':st.dir,fid:id});
+ const f=funds[id];
+ apply({cat:f.cat,dir:'',fid:id});
 }
 function openTopics(){
- if(st.cat===all)return categoryDialog('topics');
- const f=ctf();temp={selected:st.dir};
- let options=(f?f.dirs:cat()[3]).map(d=>{
- const i=cat()[3].indexOf(d),sub=st.cat===pets&&i>=1&&i<=5,ic=st.cat!==pets?cat()[2]:['Cat','','','','','','Dog','Bird','Fish','Settings2','TreePine'][i];
+ if(st.cat===all){
+  display('categories','Выберите направление помощи','HandHeart',categoryGrid(),cancel());return
+ }
+ temp={selected:st.dir};
+ const options=cat()[3].map((d,i)=>{
+ const sub=st.cat===pets&&i>=1&&i<=5,ic=st.cat!==pets?cat()[2]:['Cat','','','','','','Dog','Bird','Fish','Settings2','TreePine'][i];
  return btn('topic:'+i,(sub?'':icon(ic))+d+tick,'item'+(sub?' subitem':'')+(st.dir===d?' chosen':''),'aria-pressed="'+(st.dir===d)+'"');
  }).join('');
- const title=f?`<div class="secondary-option"><b>${esc(f.name)}</b>${btn('no-topic','Фонд в целом','under')}</div>`:`<div class="secondary-option"><b>${esc(st.cat)}</b>${btn('no-topic','Вся категория','under')}</div>`;
- display('topics','Уточнить направление','Target',title+'<div class="stack">'+options+'</div>',cancel()+ok('topic-ok','Выбрать'));
+ display('topics','Уточнить направление','Target','<div class="stack">'+options+'</div>',cancel()+ok('topic-ok','Выбрать'));
 }
-
-
-function showDistribution(){
- display('explain','Как распределяются деньги','HandHeart',`<p>Фонды выбранного направления получают пожертвования по очереди. Каждый перевод целиком получает 1 фонд. Суммы переводов могут отличаться, поэтому деньги не делятся поровну.</p><p>Если вы выберете конкретный фонд, все переводы пойдут ему.</p>${notice('В учебном списке показана только часть организаций. Реальных переводов в макете нет.')}`,btn('close','Понятно','btn sm ghost')+ok('funds','Посмотреть фонды'))
-}
-function quiz(){
- const qs=[['Помочь животным','Корм, лечение или поиск дома','Cat'],['Поддержать детей и семьи','Забота, учёба и наставничество','Baby'],['Позаботиться о людях','Здоровье, уход и помощь в трудной ситуации','HeartHandshake'],['Защитить природу','Леса, водоёмы и редкие виды','TreePine'],['Сделать жизнь вокруг лучше','Волонтёрство и общественные инициативы','Building2'],['Помочь всем сразу','Доверить распределение платформе','HandHeart']];
- display('quiz','Что вам ближе?','HandHeart','<div class="stack">'+qs.map(([n,d,ic],i)=>btn('interest:'+i,icon(ic,20)+`<span class="grow">${n}<span class="sub">${d}</span></span>`+icon('ChevronRight',16),'item')).join('')+'</div>',cancel())
-}
-function interest(i){
- const data=[
- [[8,1,'Обеспечить едой и уходом'],[8,2,'Помочь с лечением'],[8,3,'Найти новый дом'],[8,7,'Спасти диких животных'],[8,-1,'Помочь животным в целом']],
- [[0,0,'Поддержать детей без попечения родителей'],[0,1,'Помочь семье в трудной ситуации'],[1,0,'Поддержать подростков'],[0,-1,'Помочь детям в целом']],
- [[3,-1,'Помочь пожилым'],[5,-1,'Поддержать тяжелобольных'],[4,-1,'Помочь нуждающимся'],[6,-1,'Поддержать людей с инвалидностью'],[7,-1,'Помочь пострадавшим'],[2,-1,'Поддержать взрослых']],
- [[9,0,'Сохранить леса'],[9,1,'Защитить водоёмы'],[9,2,'Сохранить редкие виды'],[9,-1,'Помочь природе в целом']],
- [[10,2,'Поддержать волонтёрство'],[10,-1,'Поддержать общественные инициативы']],
- [[11,-1,'Продолжить с категорией «Всем сразу»']]
- ][i];
- display('quiz','Какую помощь вы бы выбрали?','HeartHandshake','<div class="stack">'+data.map(([c,d,n])=>btn('suggest:'+c+':'+d,icon(cats[c][2])+n+icon('ChevronRight',16),'item')).join('')+'</div>',back('quiz'))
-}
-function suggested(i,d){
- const name=cats[i][0],dir=cats[i][3][d]||'';
- display('suggest','Подходящее направление','Target',`<div class="summary" style="margin-top:0"><b>${name}${dir?' · '+dir:''}</b></div><p class="part">Можно продолжить с этим выбором или указать конкретный фонд.${st.fid!==null||st.dir?' При подтверждении прежний выбор будет заменён.':''}</p>`,back('quiz')+ok('accept:'+i+':'+d,'Подтвердить'));
+function selectItem(selector,button){
+ modal.querySelectorAll(selector).forEach(b=>{b.classList.toggle('chosen',b===button);b.setAttribute('aria-pressed',String(b===button))})
 }
 function demo(){
  display('demo','Учебный прототип','Info',`<p>Это интерактивный макет для исследования. Он не создаёт сборы и не принимает платежи. Введённые данные остаются на этой странице до её перезагрузки.</p><p>Используйте только тестовые данные. Названия фондов и направления в макете приведены для примера.</p><div class="transcript part"><div><span>Имя и почта</span>Алекс · test@example.org</div><div><span>Название</span>День рождения друга</div><div><span>Описание</span>${test.story}</div></div>`,btn('reset','Сбросить макет','btn sm ghost')+ok('close','Понятно'))
 }
 function finish(){
  const f=ctf();
- const lines=[['Повод',occLabel()],['Категория',st.cat],['Фонд',f?f.name:'По очереди в рамках направления'],['Направление',st.dir||'Без уточнения'],['Цель сбора',euro(st.goal)],['Доступ',st.private?'По ссылке':'Открытый']];
+ const lines=[['Повод',occLabel()],['Категория',st.cat],...(f?[['Фонд',f.name]]:st.dir?[['Направление',st.dir]]:[]),['Цель сбора',euro(st.goal)],['Доступ',st.private?'По ссылке':'Открытый']];
  display('finish','Черновик готов','CircleCheck',`<p>Это конец учебного сценария. Сбор не опубликован. Деньги и данные формы никуда не отправлены.</p><div class="sum-list part">${lines.map(([k,v])=>`<div class="row between"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`,btn('close','Вернуться к форме','btn sm ghost')+ok('restart','Начать заново'));
 }
 function invalid(el,txt){
@@ -438,12 +411,12 @@ document.addEventListener('click',e=>{
  if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom||e.clientY<r.top)closePopup();return}
  const el=e.target.closest('button[data-a]');
  if(!el){if(!e.target.closest('.menu'))closeMenu();return}
- const [a,v,w]=el.dataset.a.split(':'),id=Number(v);
+ const [a,v]=el.dataset.a.split(':'),id=Number(v);
  if(a!=='menu')closeMenu();
  switch(a){
  case 'menu':dropdown(v,el);break;
  case 'prev':go(Math.max(0,st.step-1));break;
- case 'next':if(validate()){if(st.step===6)finish();else go(st.step===0?3:st.step+1)}break;
+ case 'next':if(validate()){if(st.step===6)finish();else go(st.step===0?2:st.step+1)}break;
  case 'home':go(0);break;
  case 'demo':demo();break;
  case 'reset':display('confirm','Начать заново?','RotateCcw','<p>Текущий черновик будет очищен. Вы вернётесь к началу этого сценария.</p>',cancel()+ok('restart','Начать заново'));break;
@@ -453,30 +426,16 @@ document.addEventListener('click',e=>{
  case 'more':expanded=!expanded;render();break;
  case 'occ':case 'tile':st.occ=occAll[id];render(a==='tile');if(st.occ==='Свой повод')$('#custom')?.focus();break;
  case 'category':category(id);break;
- case 'forceCat':category(id,true);break;
- case 'categories':categoryDialog();break;
  case 'role':st.role=id;render();break;
  case 'topics':openTopics();break;
- case 'topic':temp.selected=cat()[3][id];modal.querySelectorAll('.stack .item').forEach(b=>{b.classList.toggle('chosen',b===el);b.setAttribute('aria-pressed',String(b===el))});break;
- case 'topic-ok':apply({dir:temp.selected});break;
- case 'no-topic':apply({dir:''});break;
- case 'no-fund':apply({fid:null});break;
- case 'general':apply({dir:'',fid:null});break;
+ case 'topic':temp.selected=cat()[3][id];selectItem('.stack .item',el);break;
+ case 'topic-ok':if(temp.selected)apply({dir:temp.selected,fid:null});else closePopup();break;
  case 'direct':fundsOpen(true);break;
  case 'funds':fundsOpen();break;
- case 'moreFunds':temp.dir='';temp.pos=0;fundsOpen(false,true);break;
  case 'clear':temp.q='';$('#fundquery').value='';filterFunds();$('#fundquery').focus();break;
- case 'fund':temp.selected=id;modal.querySelectorAll('.rowitem .item').forEach(b=>{b.classList.toggle('chosen',b===el);b.setAttribute('aria-pressed',String(b===el));b.querySelector('.tick')?.remove()});el.insertAdjacentHTML('beforeend',tick);break;
+ case 'fund':temp.selected=id;selectItem('#results .item',el);break;
  case 'fund-ok':setFund(temp.selected);break;
- case 'forceFund':setFund(id,true);break;
  case 'info':infoFund(id);break;
- case 'list-back':fundsOpen(false,true);break;
- case 'chooseInfo':setFund(id);break;
- case 'distribution':showDistribution();break;
- case 'quiz':quiz();break;
- case 'interest':interest(id);break;
- case 'suggest':suggested(id,+w);break;
- case 'accept':apply({cat:cats[id][0],dir:cats[id][3][+w]||'',fid:null});break;
  case 'fill':for(const [k,val] of Object.entries(test))if(!st[k].trim())st[k]=val;if(st.role&&!st.org)st.org=st.role===1?'Друзья':'Команда помощи';render();toast('Тестовые данные заполнены');break;
  case 'upload':$('#file-'+v).click();break;
  case 'remove':URL.revokeObjectURL(st[v]);st[v]='';render();break;
