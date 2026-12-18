@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https://file.donation.ru:4443 https://www.donation.ru; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https://file.donation.ru:4443 https://www.donation.ru https://api.donation.ru; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Ваше доброе событие — учебный прототип</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23df1648'/%3E%3Cpath d='M16 25Q1 14 8 8Q12 5 16 10Q20 5 24 8Q31 14 16 25' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&amp;display=swap">
@@ -54,6 +54,31 @@ button:disabled{opacity:.55;cursor:default}
 .fund-scope{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;margin:0 24px 12px}
 .fund-scope .under{font-size:14px}
 @media(max-width:740px){.fund-picker{margin:14px 0 16px;font-size:15px;min-height:46px}.fund-scope{margin:0 16px 10px}}
+.welcome{align-items:center;padding:clamp(20px,4vw,70px) 0}
+.welcome .intro p{margin-top:20px;max-width:560px}
+.start-event{margin-top:32px;min-width:260px;gap:14px}
+.welcome .how{gap:34px;padding-top:clamp(38px,4vw,64px);padding-bottom:clamp(38px,4vw,64px)}
+.occ-section{margin-top:24px}
+.occ-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.occ-chip{min-height:44px;background:var(--soft);border-radius:11px;padding:10px 12px;font-size:15px;line-height:1.28;gap:4px;font-weight:500;max-width:100%;overflow-wrap:anywhere}
+.occ-chip:hover{background:#e8e3df}
+.occ-chip.chosen{color:white;background:var(--accent)}
+.occ-more{min-width:44px;font-size:12px;letter-spacing:1px}
+.occ-select>.field{width:min(100%,480px);margin-top:12px}
+.occasion-form .desc+.desc{margin-top:8px}
+.occ-card .pbody{padding:22px 24px 24px}
+.occ-card .pbody h3{margin:0;min-height:0;font-size:23px}
+.occ-card .pbody p{margin-top:8px;color:var(--secondary)}
+.occasion-art{--ink:#bf454b;--light:#ffdfcd;--dark:#f6aba8;display:grid;place-items:center;isolation:isolate;background:radial-gradient(circle at 20% 20%,#ffffff52 0 12%,transparent 12.4%),radial-gradient(circle at 90% 85%,#ffffff38 0 20%,transparent 20.4%),linear-gradient(130deg,var(--light),var(--dark));color:var(--ink)}
+.theme-1{--light:#dfefe3;--dark:#80c8bb;--ink:#176e64}
+.theme-2{--light:#e6e3fc;--dark:#b2b4f7;--ink:#5954b3}
+.theme-3{--light:#ffeccd;--dark:#ffc78f;--ink:#a55b26}
+.occasion-art>div{background:#ffffffec;display:grid;place-items:center;border-radius:50%;width:32%;aspect-ratio:1;box-shadow:0 12px 30px #4d282119}
+.occasion-art>div .i{height:52%;width:52%;stroke-width:1.6}
+.occasion-art img{inset:0;z-index:1}
+@media(min-width:741px) and (max-width:940px){.occ-card .pbody{padding:18px}}
+@media(max-width:740px){.welcome{padding:12px 0;gap:32px}.welcome .how{padding:24px 20px;gap:20px}.welcome .intro p{margin-top:12px}.start-event{width:100%;min-width:0;margin-top:24px}.occ-section{margin-top:18px}.occ-section h3{font-size:16px}.occ-row{gap:6px;margin-top:9px}.occ-chip{font-size:14px;padding:8px 10px;min-height:40px}.occ-card .pbody{padding:18px}.occ-card .pbody h3{font-size:20px}}
+@media(max-width:365px){.occ-chip{padding:7px 8px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -122,7 +147,7 @@ const photos=['119d4065e5c2ff48094629d0ea8528c4_r_birthday','5939f1ca252b5eaaee8
 const birthday='День рождения',just='Хочу помочь',pets='Животные',all='Всем сразу';
 const occasions=[
 ['Добрый праздник','Cake',[birthday,'Годовщина','День свадьбы','Важная дата','День влюблённых','Юбилей','Новый год','Рождество','Женский день','Масленица','Пасха','День матери','День детей','День защитника','День профессии']],
-['Добрая инициатива','Sparkles',['Встреча друзей','Достижение','Челлендж',just,'Просто так','Счастливый случай','Добрый день','Путешествие','Мечта','Добрый поступок','Конкурс','Победа','Волонтёрство','Хорошая привычка','Подарок']],
+['Добрая инициатива','Sparkles',[just,'Встреча друзей','Достижение','Челлендж','Просто так','Счастливый случай','Добрый день','Путешествие','Мечта','Добрый поступок','Конкурс','Победа','Волонтёрство','Хорошая привычка','Подарок']],
 ['Доброе мероприятие','PartyPopper',['Марафон','Мастер-класс','Спектакль','Лекция','Чаепитие','Забег','Матч','Соревнование','Вечеринка','Концерт','Выставка','Фестиваль','Турнир','Семинар','Тренинг','Экскурсия']],
 ['Свой повод','Pencil',['Свой повод']]];
 const occAll=occasions.flatMap(x=>x[2]);
@@ -207,15 +232,16 @@ const extra=[
 [10,'Друзья','Развитие благотворительности и профессионального волонтёрства.']];
 extra.forEach(([i,name,desc,city])=>funds.push({id:funds.length,cat:cats[i][0],name,desc,city,ic:cats[i][2]}));
 const roles=['Я','Группа людей','Организация'];
-const headings=['','Каждый повод может стать событием','Определите, кого будете поддерживать','Немного данных об авторе события','Что, где и когда вы планируете организовать','Вдохновляйте своей историей, не жалея слов','Финальный шаг для создания вашего события'];
+const headings=['Каждый повод может стать событием','Превратите повод в добрую инициативу','Определите, кого будете поддерживать','Немного данных об авторе события','Что, где и когда вы планируете организовать','Вдохновляйте своей историей, не жалея слов','Финальный шаг для создания вашего события'];
 const test={name:'Алекс',email:'test@example.org',title:'День рождения друга',story:'В честь дня рождения друга мы хотим вместе помочь животным.'};
 // The previous interview bookmark (?step=3) now opens the recipient step too.
 const params=new URLSearchParams(location.search);
 const directStep=['2','3'].includes(params.get('step'));
 const interview=directStep||params.get('interview')==='1'||location.hash==='#interview';
 // В обеих формах участник сам выбирает повод и получателя. Готовые данные — только для ссылок на отдельный шаг.
-function defaults(draft=false){const preset=draft&&directStep;return {step:preset?2:1,occ:preset?birthday:just,cat:'',pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(preset?test:{})}}
-let st=defaults(interview),group=0,expanded=false,menu='',focusOrigin=null,panel='',temp={},timer;
+function defaults(draft=false){const preset=draft&&directStep;return {step:preset?2:0,occ:preset?birthday:just,cat:'',pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(preset?test:{})}}
+const expandedGroups=new Set();
+let st=defaults(interview),menu='',focusOrigin=null,panel='',temp={},timer;
 const ctf=()=>funds[st.fid];
 const occLabel=()=>st.occ==='Свой повод'?(st.custom||'Свой повод'):st.occ;
 const selection=()=>ctf()?.name||st.dir||categoryTitle();
@@ -253,17 +279,50 @@ function selectField(id,label,list){return `<label class="field"><span>${label}<
 const check=(id,label)=>`<label class="check"><input type="checkbox" data-bind="${id}" ${st[id]?'checked':''}>${label}</label>`;
 function landing(){
  const points=[['Выберите повод','День рождения, праздник или просто хороший день'],['Оформите событие','Укажите, кому хотите помочь, и расскажите о сборе'],['Поделитесь с близкими','Отправьте ссылку друзьям в мессенджере или в соцсетях']];
- const x=occasions[group][2];
- return `<div class="landing"><div class="intro"><h1>Ваше доброе событие</h1><p>День рождения, праздник, челлендж, спортивное или другое мероприятие, которое можно посвятить благотворительности.</p>
- <div class="box quick">${picker('occ','Повод',occasionPic(st.occ)+`<span>${esc(occLabel())}</span>`)}
- ${st.occ==='Свой повод'?field('custom','Ваш повод','Например, встреча выпускников','text','',true):''}
- ${btn('next','Создать событие'+icon('ArrowRight',20),'btn red block')}</div></div>
- <div class="how"><h2>Как это работает</h2>${points.map(([title,text],i)=>`<section>${ring([33.3,66.6,100][i],i+1)}<div><h3>${title}</h3><p>${text}</p></div></section>`).join('')}</div></div>
- <section class="occasions"><h2>Подходящий повод есть всегда</h2><p>День рождения, праздник, мероприятие или просто желание помочь – всегда есть повод для добрых дел. Делайте добро — повод найдётся!</p>
- <div class="chips">${occasions.map(([title,ic],i)=>btn('group:'+i,icon(ic)+title,group===i?'active':'','aria-pressed="'+(group===i)+'"')).join('')}</div>
- <div class="tiles">${x.slice(0,expanded?x.length:8).map(n=>btn('tile:'+occAll.indexOf(n),occasionPic(n)+n,'tile')).join('')}</div>
- ${x.length>8?btn('more',(expanded?'Свернуть':'Смотреть все')+icon(expanded?'ChevronUp':'ChevronDown',16),'under part'):''}
- </section>`;
+ return `<div class="landing welcome"><div class="intro"><h1>Ваше доброе событие</h1>
+ <p>Посвятите благотворительности день рождения, спортивное мероприятие или любой другой повод. Пригласите друзей поддержать ваш сбор.</p>
+ ${btn('next','Создать событие'+icon('ArrowRight',20),'btn red start-event')}</div>
+ <div class="how"><h2>Как это работает</h2>${points.map(([title,text],i)=>`<section>${ring([33.3,66.6,100][i],i+1)}<div><h3>${title}</h3><p>${text}</p></div></section>`).join('')}</div></div>`;
+}
+function occasionStep(){
+ const rows=occasions.slice(0,3).map(([title,ic,opts],g)=>{
+  const open=expandedGroups.has(g),shown=open?opts:opts.slice(0,4);
+  if(!open&&opts.includes(st.occ)&&!shown.includes(st.occ))shown.push(st.occ);
+  const buttons=shown.map(n=>btn('tile:'+occAll.indexOf(n),(n===st.occ?icon('Check',16):'')+esc(n),'occ-chip'+(n===st.occ?' chosen':''),'aria-pressed="'+(n===st.occ)+'"')).join('');
+  const showMore=btn('more:'+g,open?icon('ChevronUp',17):'<span aria-hidden="true">•••</span>','occ-chip occ-more','aria-expanded="'+open+'" aria-controls="group-'+g+'" aria-label="'+(open?'Свернуть':'Показать ещё')+' — '+title+'"');
+  return `<section class="occ-section"><h3>${title}</h3><div class="occ-row" id="group-${g}">${buttons}${showMore}</div></section>`
+ }).join('');
+ return `<div class="box occasion-form"><h2>${icon('Target',24)}Повод для события</h2>
+ <p class="desc">Повод — это причина, по которой вы решили создать страницу сбора.</p>
+ <p class="desc">Выберите подходящий вариант или укажите свой повод в списке.</p>
+ ${rows}
+ <section class="occ-section occ-select"><h3>Или выберите подходящий повод из списка</h3>
+ ${picker('occ','',occasionPic(st.occ)+'<span>'+esc(st.occ)+'</span>')}
+ ${st.occ==='Свой повод'?field('custom','Ваш повод','Например, встреча выпускников','text','',true):''}</section></div>`
+}
+const occasionIdeas={
+ 'Хочу помочь':'Чтобы сделать доброе дело, не обязательно ждать праздника. Объедините друзей и знакомых вокруг дела, которое вам близко.',
+ 'День рождения':'Попросите друзей вместо подарков поддержать сбор. Посвятить его можно своему дню рождения или празднику близкого человека.',
+ 'Годовщина':'Отметьте важную для вас дату вместе с близкими и предложите им поддержать общее доброе дело.',
+ 'День свадьбы':'Пригласите гостей сделать доброе дело в честь вашей свадьбы, например вместо букета цветов.',
+ 'Важная дата':'Расскажите, чем вам дорог этот день и почему вы хотите отметить его добрым делом.',
+ 'Встреча друзей':'Предложите друзьям посвятить вашу встречу общему сбору и пригласите тех, кто не сможет прийти.',
+ 'Достижение':'Поделитесь своей радостью и предложите близким отметить ваш успех добрым делом.',
+ 'Челлендж':'Придумайте задание и предложите друзьям принять вызов или поддержать сбор.',
+ 'Марафон':'Посвятите забег доброму делу. Предложите близким поддержать вас пожертвованием за каждый километр.',
+ 'Мастер-класс':'Поделитесь своими навыками и предложите участникам поддержать сбор вместо платы за занятие.',
+ 'Спектакль':'Посвятите представление благотворительности и расскажите зрителям, как присоединиться.',
+ 'Лекция':'Расскажите слушателям, почему вы решили посвятить лекцию благотворительности.'
+};
+function occasionPreview(){
+ const group=occasions.findIndex(g=>g[2].includes(st.occ)),ix=occAll.indexOf(st.occ);
+ const src=st.occ===just?'https://www.donation.ru/www_static/want-to-help-CsqJVrec.jpg':ix>=0&&ix<photos.length?'https://api.donation.ru/uploads/tmp/mvp/'+photos[ix]+'.jpg':'';
+ const idea=occasionIdeas[st.occ]||['Вместо подарков к празднику предложите близким поддержать сбор и расскажите, почему это важно для вас.','Соберите единомышленников и расскажите, какой добрый поступок вы можете совершить вместе.','Расскажите гостям о сборе и разместите ссылку на его страницу в приглашении.','Дайте своему событию название и расскажите друзьям, почему вам хочется посвятить его благотворительности.'][group];
+ const artIcon=({'Марафон':'Footprints','Мастер-класс':'Palette','Спектакль':'Drama','Лекция':'GraduationCap','Достижение':'Trophy','Челлендж':'Medal','Встреча друзей':'UsersRound'})[st.occ]||occasions[group][1];
+ return `<h3>Выбранный повод</h3><article class="preview occ-card" aria-live="polite">
+ <div class="cover occasion-art theme-${group}"><div aria-hidden="true">${icon(artIcon,70)}</div>${img(src,st.occ)}</div>
+ <div class="pbody"><h3 id="occ-name">${esc(occLabel())}</h3><p>${idea}</p></div></article>
+ <section class="side-note"><h3>${icon('Lightbulb',16)}Идея для повода</h3><p>Используйте этот повод, чтобы создать сбор на благотворительность и пригласить знакомых к участию в нём.</p></section>`
 }
 const mini=(a,ic,t)=>btn(a,icon(ic,16)+t,'under');
 function helpBlock(){
@@ -311,6 +370,7 @@ const note=[
  ['FileText','Подробное описание','Расскажите, почему вы выбрали эту цель и как друзья могут помочь.'],
  ['Settings2','Параметры сбора','Проверьте, кому вы помогаете и какую сумму хотите собрать.']];
 function preview(){
+ if(st.step===1)return occasionPreview();
  const name=(st.role?st.org:[st.name,st.surname].filter(Boolean).join(' '))||(st.role?roles[st.role]:'Ваше имя'),n=st.step===2&&ctf()?['Info','Помогайте многим','На платформе нельзя открывать сбор денег на свои собственные нужды. Все средства перечисляются в пользу '+esc(ctf().name)+'.']:note[st.step];
  return `<h3>${st.step===5?'Описание события':'Превью события'}</h3><article class="preview">${cover()}<div class="pbody"><div class="by break">${avatar()}${esc(name)}</div><h3>${esc(st.title||'Название события')}</h3>
  ${st.step===5?`<p class="story">${esc(st.story)}</p>${st.insert?`<div class="cover">${img(st.insert)}</div>`:''}`:''}
@@ -322,7 +382,7 @@ function preview(){
 function render(toTop=false){
  closeMenu();header();document.querySelector('.footmark').innerHTML=logo();
  const s=st.step;
- root.innerHTML=`<div class="wrap">${s===1?landing():progress()+`<div class="layout"><div class="left">${[null,landing,helpStep,author,eventInfo,story,settings][s]()}<div class="actions">${btn('prev',icon('ArrowLeft',20)+'Назад','btn ghost')}${btn('next',(s===6?'Создать событие':'Дальше')+icon('ArrowRight',20),'btn red')}</div></div><aside>${preview()}</aside></div>`}</div>`;
+ root.innerHTML=`<div class="wrap">${s===0?landing():progress()+`<div class="layout"><div class="left">${[landing,occasionStep,helpStep,author,eventInfo,story,settings][s]()}<div class="actions">${s===1?btn('home',icon('CircleHelp',20)+'Справка','btn ghost'):btn('prev',icon('ArrowLeft',20)+'Назад','btn ghost')}${btn('next',(s===6?'Создать событие':'Дальше')+icon('ArrowRight',20),'btn red')}</div></div><aside>${preview()}</aside></div>`}</div>`;
  if(s===2&&!st.cat)root.querySelector('[data-a=next]').disabled=true;
  if(toTop)window.scrollTo(0,0);
 }
@@ -331,7 +391,7 @@ function render(toTop=false){
 
 function closeMenu(){
  document.querySelectorAll('.menu').forEach(el=>el.remove());
- document.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));menu='';
+ document.querySelectorAll('.picker[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));menu='';
 }
 function dropdown(t,el){
  const same=menu===t;closeMenu();if(same)return;
@@ -465,13 +525,13 @@ function validate(){
  return true;
 }
 function go(n,remember=true){
- if(n<1)n=1;
+ if(n<0)n=0;
  if(n>2&&!st.cat)n=2;
  closePopup();st.step=n;
  if(remember){try{history.pushState({donateStep:n},'',location.href)}catch(e){}}
  render(true)
 }
-function restart(draft){for(const k of ['cover','insert','photo'])if(st[k])URL.revokeObjectURL(st[k]);st=defaults(draft);group=0;expanded=false;go(st.step,false);try{history.replaceState({donateStep:st.step},'',location.href)}catch(e){}}
+function restart(draft){for(const k of ['cover','insert','photo'])if(st[k])URL.revokeObjectURL(st[k]);st=defaults(draft);expandedGroups.clear();go(st.step,false);try{history.replaceState({donateStep:st.step},'',location.href)}catch(e){}}
 function refreshPreview(){let p=$('aside');if(p)p.innerHTML=preview()}
 document.addEventListener('input',e=>{
  let t=e.target,key=t.dataset.bind;
@@ -479,6 +539,7 @@ document.addEventListener('input',e=>{
  if(t.id==='story'){st.story=t.innerText;st.storyHTML=t.innerHTML;refreshPreview()}
  if(!key||t.type==='checkbox')return;
  st[key]=t.value;t.removeAttribute('aria-invalid');t.closest('.field')?.querySelector('.error')?.remove();
+ if(key==='custom'&&$('#occ-name'))$('#occ-name').textContent=occLabel();
  if(['name','surname','org','city','date','title','action','minimum','goal'].includes(key))refreshPreview()
 });
 document.addEventListener('change',e=>{
@@ -512,14 +573,21 @@ document.addEventListener('click',e=>{
  case 'menu':dropdown(v,el);break;
  case 'prev':go(Math.max(1,st.step-1));break;
  case 'next':if(validate()){if(st.step===6)finish();else go(st.step+1)}break;
- case 'home':go(1);break;
+ case 'home':go(0);break;
  case 'demo':demo();break;
  case 'reset':display('confirm','Начать заново?','RotateCcw','<p>Текущий черновик будет очищен. Вы вернётесь к началу этого сценария.</p>',cancel()+ok('restart','Начать заново'));break;
  case 'restart':restart(interview);break;
  case 'close':closePopup();break;
- case 'group':group=id;expanded=false;render();break;
- case 'more':expanded=!expanded;render();break;
- case 'occ':case 'tile':st.occ=occAll[id];render(a==='tile');if(st.occ==='Свой повод')$('#custom')?.focus();break;
+ case 'more':{
+  if(expandedGroups.has(id))expandedGroups.delete(id);else expandedGroups.add(id);
+  render();root.querySelector('[data-a="more:'+id+'"]')?.focus({preventScroll:true});break
+ }
+ case 'occ':case 'tile':{
+  st.occ=occAll[id];render();
+  if(st.occ==='Свой повод')$('#custom')?.focus();
+  else root.querySelector(a==='tile'?'[data-a="tile:'+id+'"]':'[data-a="menu:occ"]')?.focus({preventScroll:true});
+  break
+ }
  case 'category':category(id);break;
  case 'role':st.role=id;render();break;
  case 'topics':openTopics();break;
