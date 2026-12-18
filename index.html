@@ -47,13 +47,13 @@ dialog .catgrid{grid-template-columns:1fr;grid-template-rows:auto;grid-auto-flow
 .stack .item .grow{min-width:0;flex:1}
 .summary .selected-line, .summary .break, .role p, #preview-for{overflow-wrap:anywhere;max-width:100%}
 button:disabled{opacity:.55;cursor:default}
-.fund-picker{display:flex;width:100%;margin:18px 0 20px;min-height:50px;border:1px solid #d6cfca;border-radius:12px;padding:12px 14px;gap:12px;text-align:left;font-size:16px;font-weight:550;justify-content:flex-start}
+.fund-picker{display:flex;width:100%;margin:18px 0 0;min-height:50px;border:1px solid #d6cfca;border-radius:12px;padding:12px 14px;gap:12px;text-align:left;font-size:16px;font-weight:550;justify-content:flex-start}
 .fund-picker .i:first-child{color:var(--red)}
 .fund-picker .i:last-child{margin-left:auto;color:var(--secondary)}
 .fund-picker:hover{background:var(--bg);border-color:#a59b94}
 .fund-scope{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;margin:0 24px 12px}
 .fund-scope .under{font-size:14px}
-@media(max-width:740px){.fund-picker{margin:14px 0 16px;font-size:15px;min-height:46px}.fund-scope{margin:0 16px 10px}}
+@media(max-width:740px){.fund-picker{margin:14px 0 0;font-size:15px;min-height:46px}.fund-scope{margin:0 16px 10px}}
 .welcome{align-items:center;padding:clamp(20px,4vw,70px) 0}
 .welcome .intro p{margin-top:20px;max-width:560px}
 .start-event{margin-top:32px;min-width:260px;gap:14px}
@@ -66,6 +66,10 @@ button:disabled{opacity:.55;cursor:default}
 .occ-more{min-width:44px;font-size:12px;letter-spacing:1px}
 .occ-select>.field{width:min(100%,480px);margin-top:12px}
 .occasion-form .desc+.desc{margin-top:8px}
+.blank-occasion{background:#fffaf7;border:1px dashed #dfcfca;border-radius:20px;display:grid;justify-items:center;align-content:center;min-height:320px;padding:32px;text-align:center;gap:8px}
+.blank-occasion h3{font-size:20px;margin:6px 0 0}
+.blank-occasion p{max-width:275px;color:var(--secondary);font-size:15px}
+@media(max-width:940px){.blank-occasion{display:none}}
 .occ-card .pbody{padding:22px 24px 24px}
 .occ-card .pbody h3{margin:0;min-height:0;font-size:23px}
 .occ-card .pbody p{margin-top:8px;color:var(--secondary)}
@@ -239,7 +243,7 @@ const params=new URLSearchParams(location.search);
 const directStep=['2','3'].includes(params.get('step'));
 const interview=directStep||params.get('interview')==='1'||location.hash==='#interview';
 // В обеих формах участник сам выбирает повод и получателя. Готовые данные — только для ссылок на отдельный шаг.
-function defaults(draft=false){const preset=draft&&directStep;return {step:preset?2:0,occ:preset?birthday:just,cat:'',pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(preset?test:{})}}
+function defaults(draft=false){const preset=draft&&directStep;return {step:preset?2:0,occ:preset?birthday:'',cat:'',pair:'',dir:'',fid:null,role:0,name:'',surname:'',email:'',dob:'',org:'',title:'',city:'',date:'',online:true,noDate:true,action:'Поддержать',minimum:'100',recommended:'500',goal:'10000',increase:true,show:true,private:false,thanks:false,thankText:'',story:'',storyHTML:'',photo:'',cover:'',insert:'',custom:'',...(preset?test:{})}}
 const expandedGroups=new Set();
 let st=defaults(interview),menu='',focusOrigin=null,panel='',temp={},timer;
 const ctf=()=>funds[st.fid];
@@ -297,7 +301,7 @@ function occasionStep(){
  <p class="desc">Выберите подходящий вариант или укажите свой повод в списке.</p>
  ${rows}
  <section class="occ-section occ-select"><h3>Или выберите подходящий повод из списка</h3>
- ${picker('occ','',occasionPic(st.occ)+'<span>'+esc(st.occ)+'</span>')}
+ ${picker('occ','',st.occ?occasionPic(st.occ)+'<span>'+esc(st.occ)+'</span>':'<span class="muted">Выберите повод</span>')}
  ${st.occ==='Свой повод'?field('custom','Ваш повод','Например, встреча выпускников','text','',true):''}</section></div>`
 }
 const occasionIdeas={
@@ -315,6 +319,15 @@ const occasionIdeas={
  'Лекция':'Расскажите слушателям, почему вы решили посвятить лекцию благотворительности.'
 };
 function occasionPreview(){
+ if(!st.occ)return `<div class="blank-occasion" role="status">
+ <svg viewBox="0 0 170 128" width="160" aria-hidden="true" fill="none">
+ <rect x="28" y="24" width="100" height="78" rx="13" fill="#ffdad0" transform="rotate(-12 78 63)"/>
+ <g transform="rotate(8 93 71)"><rect x="44" y="31" width="100" height="78" rx="12" fill="#fffefd" stroke="#e6d3cd" stroke-width="2"/>
+ <path fill="#ed3646" d="M94 79C90 76 74 66 74 56a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 10-16 20-20 23Z"/>
+ <path d="M66 92h56" stroke="#f1d9d1" stroke-width="5" stroke-linecap="round"/></g>
+ <path d="m137 9 2.8 7.2L147 19l-7.2 2.8L137 29l-2.8-7.2L127 19l7.2-2.8Z" fill="#ea535e"/>
+ <path d="M20 88l2.4 6.6L29 97l-6.6 2.4L20 106l-2.4-6.6L11 97l6.6-2.4Z" fill="#ffab87"/>
+ </svg><h3>Повод пока не выбран</h3><p>Здесь появятся обложка и описание выбранного повода.</p></div>`;
  const group=occasions.findIndex(g=>g[2].includes(st.occ)),ix=occAll.indexOf(st.occ);
  const src=st.occ===just?'https://www.donation.ru/www_static/want-to-help-CsqJVrec.jpg':ix>=0&&ix<photos.length?'https://api.donation.ru/uploads/tmp/mvp/'+photos[ix]+'.jpg':'';
  const idea=occasionIdeas[st.occ]||['Вместо подарков к празднику предложите близким поддержать сбор и расскажите, почему это важно для вас.','Соберите единомышленников и расскажите, какой добрый поступок вы можете совершить вместе.','Расскажите гостям о сборе и разместите ссылку на его страницу в приглашении.','Дайте своему событию название и расскажите друзьям, почему вам хочется посвятить его благотворительности.'][group];
@@ -335,9 +348,10 @@ function helpBlock(){
 function categoryGrid(){return `<div class="catgrid">${cats.map(([n,,ic],i)=>btn('category:'+i, icon(ic,19)+n+(hasCat(n)?tick:''),hasCat(n)?'chosen':'','aria-pressed="'+hasCat(n)+'"')).join('')}</div>`}
 function helpStep(){
  return `<div class="box"><h2>${icon('HandHeart',24)}Кому поможет ваше событие</h2>
- <p class="desc">Выберите конкретный фонд или направление помощи. Направление можно уточнить.</p>
+ <p class="desc">Выберите направление помощи или конкретный фонд. Направление можно уточнить.</p>
+ <div class="pick-head part"><h3>Направление помощи</h3></div>${categoryGrid()}
  ${btn('funds',icon('Heart',20)+'<span>'+(ctf()?'Изменить фонд':'Выбрать фонд')+'</span>'+icon('ArrowRight',18),'fund-picker','aria-haspopup="dialog"')}
- <div class="pick-head"><h3>Направление помощи</h3></div>${categoryGrid()}${helpBlock()}</div>`
+ ${helpBlock()}</div>`
 }
 function author(){
  const r=st.role;
@@ -383,7 +397,7 @@ function render(toTop=false){
  closeMenu();header();document.querySelector('.footmark').innerHTML=logo();
  const s=st.step;
  root.innerHTML=`<div class="wrap">${s===0?landing():progress()+`<div class="layout"><div class="left">${[landing,occasionStep,helpStep,author,eventInfo,story,settings][s]()}<div class="actions">${s===1?btn('home',icon('CircleHelp',20)+'Справка','btn ghost'):btn('prev',icon('ArrowLeft',20)+'Назад','btn ghost')}${btn('next',(s===6?'Создать событие':'Дальше')+icon('ArrowRight',20),'btn red')}</div></div><aside>${preview()}</aside></div>`}</div>`;
- if(s===2&&!st.cat)root.querySelector('[data-a=next]').disabled=true;
+ if(s===1||s===2)root.querySelector('[data-a=next]').disabled=s===1?!hasOccasion():!st.cat;
  if(toTop)window.scrollTo(0,0);
 }
 
@@ -513,8 +527,9 @@ function invalid(el,txt){
  el.setAttribute('aria-invalid','true');let err=document.createElement('span');err.className='error';err.setAttribute('role','alert');err.textContent=txt;
  (el.closest('.field')||el.parentElement).append(err);el.focus();el.scrollIntoView({block:'center'});return false
 }
+const hasOccasion=()=>!!st.occ&&(st.occ!=='Свой повод'||!!st.custom.trim());
 function validate(){
- if(st.step===2&&!st.cat)return false;
+ if(st.step===1&&!hasOccasion()||st.step===2&&!st.cat)return false;
  document.querySelectorAll('.error').forEach(e=>e.remove());document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
  for(const el of root.querySelectorAll('input:not(:disabled)')){
  if(el.required&&!el.value.trim())return invalid(el,'Заполните это поле');
@@ -526,6 +541,7 @@ function validate(){
 }
 function go(n,remember=true){
  if(n<0)n=0;
+ if(n>1&&!hasOccasion())n=1;
  if(n>2&&!st.cat)n=2;
  closePopup();st.step=n;
  if(remember){try{history.pushState({donateStep:n},'',location.href)}catch(e){}}
@@ -539,7 +555,10 @@ document.addEventListener('input',e=>{
  if(t.id==='story'){st.story=t.innerText;st.storyHTML=t.innerHTML;refreshPreview()}
  if(!key||t.type==='checkbox')return;
  st[key]=t.value;t.removeAttribute('aria-invalid');t.closest('.field')?.querySelector('.error')?.remove();
- if(key==='custom'&&$('#occ-name'))$('#occ-name').textContent=occLabel();
+ if(key==='custom'&&st.step===1){
+  if($('#occ-name'))$('#occ-name').textContent=occLabel();
+  root.querySelector('[data-a=next]').disabled=!hasOccasion()
+ }
  if(['name','surname','org','city','date','title','action','minimum','goal'].includes(key))refreshPreview()
 });
 document.addEventListener('change',e=>{
